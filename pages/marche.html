@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marché agricole | Marché Bénin</title>
+
+    <!-- Feuille de style principale -->
+    <link rel="stylesheet" href="../css/marche.css">
+</head>
+
+<body>
+
+    <main class="marche-page">
+
+        <!-- EN-TÊTE DU MARCHÉ -->
+        <section class="marche-header">
+
+            <div class="container">
+
+                <h1>Marché agricole</h1>
+
+                <p>
+                    Découvrez les produits agricoles disponibles
+                    près de chez vous.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- LISTE DES PRODUITS -->
+        <section class="marche-produits">
+
+            <div class="container">
+
+                <div class="marche-section-heading">
+                    <h2>Produits disponibles</h2>
+                    <p>Découvrez les dernières annonces des vendeurs.</p>
+                </div>
+
+                <!-- Zone de chargement -->
+                <div id="loading-produits">
+                    Chargement des produits...
+                </div>
+
+                <!-- Zone des messages -->
+                <div id="message-produits"></div>
+
+                <!-- Produits récupérés depuis Supabase -->
+                <div id="liste-produits" class="produits-grid">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+<!-- Bibliothèque officielle Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Configuration Supabase déjà existante -->
+<script src="../js/supabase.js"></script>
+
+<!-- JavaScript propre au marché agricole -->
+<script src="../js/marche.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+
+/* =====================================
+   MARCHÉ BÉNIN - PAGE MARCHÉ AGRICOLE
+===================================== */
+
+.marche-page {
+    min-height: 100vh;
+    background: #f7f9f6;
+    color: #24352b;
+    font-family: Arial, sans-serif;
+}
+
+.marche-page * {
+    box-sizing: border-box;
+}
+
+.marche-page .container {
+    width: min(1150px, 92%);
+    margin: 0 auto;
+}
+
+/* EN-TÊTE */
+
+.marche-header {
+    background: linear-gradient(120deg, #145c35, #25834b);
+    color: #fff;
+    padding: 65px 0;
+    text-align: center;
+}
+
+.marche-header h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    margin: 0 0 15px;
+}
+
+.marche-header p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0;
+    color: #e5f3e9;
+}
+
+/* SECTION PRODUITS */
+
+.marche-produits {
+    padding: 55px 0;
+}
+
+.marche-section-heading {
+    margin-bottom: 30px;
+}
+
+.marche-section-heading h2 {
+    font-size: 27px;
+    margin: 0 0 10px;
+    color: #183e29;
+}
+
+.marche-section-heading p {
+    color: #718075;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* GRILLE DES PRODUITS */
+
+.produits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* CHARGEMENT ET MESSAGES */
+
+#loading-produits,
+#message-produits {
+    padding: 20px;
+    text-align: center;
+    color: #64746a;
+    font-size: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .produits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .marche-header {
+        padding: 45px 0;
+    }
+
+    .marche-produits {
+        padding: 35px 0;
+    }
+
+    .produits-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .marche-section-heading h2 {
+        font-size: 23px;
+    }
+}
