@@ -1,11 +1,221 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Inscription | Marché Bénin</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f4;
+            color: #24352b;
+            padding: 40px 15px;
+        }
+
+        .inscription-container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .logo span {
+            color: #21834b;
+        }
+
+        .logo strong {
+            color: #f0a329;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #718075;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8e0da;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #21834b;
+        }
+
+        .section-title {
+            color: #21834b;
+            font-size: 17px;
+            margin: 28px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5ebe6;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #21834b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .submit-btn:hover {
+            background: #176537;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #21834b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media (max-width: 550px) {
+            .inscription-container {
+                padding: 25px 18px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
+
+    <div class="inscription-container">
+
+        <div class="logo">
+            <span>MARCHÉ</span>
+            <strong>BÉNIN</strong>
+        </div>
+
+        <h1>Créer un compte</h1>
+
+        <p class="intro">
+            Rejoignez notre plateforme et profitez
+            des opportunités du marché agricole béninois.
+        </p>
+
+        <form id="form-inscription">
+
+            <h2 class="section-title">Informations personnelles</h2>
+
+            <div class="form-group">
+                <label for="nom">Nom et prénom</label>
+                <input type="text" id="nom" placeholder="Votre nom complet" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telephone">Numéro de téléphone</label>
+                <input type="tel" id="telephone" placeholder="Ex : +229 01..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" placeholder="exemple@email.com" required>
+            </div>
+
+            <h2 class="section-title">Votre activité</h2>
+
+            <div class="form-group">
+                <label for="role">Quel type d'utilisateur êtes-vous ?</label>
+                <select id="role" required>
+                    <option value="">Choisissez votre profil</option>
+                    <option value="producer">Producteur / Vendeur</option>
+                    <option value="buyer">Acheteur</option>
+                    <option value="transporter">Transporteur</option>
+                </select>
+            </div>
+
+            <h2 class="section-title">Votre localisation</h2>
+
+            <div class="form-group">
+                <label for="departement">Département</label>
+                <input type="text" id="departement" placeholder="Ex : Atlantique" required>
+            </div>
+
+            <div class="form-group">
+                <label for="commune">Commune</label>
+                <input type="text" id="commune" placeholder="Votre commune" required>
+            </div>
+
+            <div class="form-group">
+                <label for="village">Arrondissement ou village</label>
+                <input type="text" id="village" placeholder="Votre arrondissement ou village" required>
+            </div>
+
+            <h2 class="section-title">Sécurité du compte</h2>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" placeholder="Créer un mot de passe" required minlength="8">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmation">Confirmer le mot de passe</label>
+                <input type="password" id="confirmation" placeholder="Répéter le mot de passe" required minlength="8">
+            </div>
+
+            <button type="button" class="submit-btn">
+                Créer mon compte
+            </button>
+
+        </form>
+
+        <p class="login-link">
+            Vous avez déjà un compte ?
+            <a href="connexion.html">Se connecter</a>
+        </p>
+
+    </div>
+
 </body>
 </html>
