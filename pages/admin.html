@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration | Marché Bénin</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <h1>Marché Bénin</h1>
+        <p>Espace administration</p>
+        <button id="deconnexion-btn">Déconnexion</button>
+    </header>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <h2>Tableau de bord administrateur</h2>
+            <p>Gérez les utilisateurs, les vérifications et les activités de la plateforme.</p>
+        </section>
+
+        <section class="admin-stats">
+
+            <article class="stat-card">
+                <h3>Demandes en attente</h3>
+                <p id="demandes-attente">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Comptes suspendus</h3>
+                <p id="comptes-suspendus">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Notifications envoyées</h3>
+                <p id="notifications-envoyees">0</p>
+            </article>
+
+        </section>
+
+        <section class="admin-section">
+            <h2>Demandes de vérification</h2>
+            <div id="liste-demandes">
+                <p>Chargement des demandes...</p>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h2>Gestion des utilisateurs</h2>
+            <div id="liste-utilisateurs">
+                <p>Chargement des utilisateurs...</p>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h2>Envoyer une notification</h2>
+
+            <form id="notification-form">
+
+                <label for="notification-user">Identifiant de l'utilisateur</label>
+                <input type="text" id="notification-user" required>
+
+                <label for="notification-title">Titre</label>
+                <input type="text" id="notification-title" required>
+
+                <label for="notification-message">Message</label>
+                <textarea id="notification-message" required></textarea>
+
+                <button type="submit">Envoyer la notification</button>
+
+            </form>
+        </section>
+
+        <p id="admin-message"></p>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>
