@@ -298,3 +298,81 @@ body {
         border-width: 2px;
     }
 }
+
+
+/* ======================================
+   DOMAINE ET STATUT
+====================================== */
+
+.domaine-selectionne {
+    border: 2px solid #176b3a !important;
+    background: #edf8f0 !important;
+}
+
+.domaine-selectionne .choisir-btn {
+    background: #176b3a;
+}
+
+/* ======================================
+   NOTIFICATIONS
+====================================== */
+
+.notification-card {
+    background: #f7f9f7;
+    border: 1px solid #e0e8e0;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.notification-card h3 {
+    color: #176b3a;
+    margin-bottom: 8px;
+}
+
+.notification-card p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.notification-card small {
+    color: #777;
+}
+
+.notification-non-lue {
+    border-left: 5px solid #f28c28;
+    background: #fff8ee;
+}
+
+.notification-card button {
+    margin-top: 12px;
+    padding: 9px 14px;
+    background: #176b3a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* ======================================
+   SUSPENSION DU COMPTE
+====================================== */
+
+.suspension-message {
+    background: #fff0f0;
+    border: 1px solid #e5aaaa;
+    border-left: 5px solid #c62828;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.suspension-message h3 {
+    color: #c62828;
+    margin-bottom: 10px;
+}
+
+.suspension-message p {
+    line-height: 1.5;
+}
+
