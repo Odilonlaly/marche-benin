@@ -138,32 +138,28 @@
 
                     <h2>Sécurité du compte</h2>
 
-                    <div class="form-group">
-                        <label for="mot-de-passe">Mot de passe</label>
-                        <input
-                            type="password"
-                            id="mot-de-passe"
-                            name="mot_de_passe"
-                            placeholder="Créer un mot de passe"
-                            minlength="8"
-                            required
-                        >
-                    </div>
+                    
+<div class="form-group">
+    <label for="confirmation">Confirmer le mot de passe</label>
 
-                    <div class="form-group">
-                        <label for="confirmation">
-                            Confirmer le mot de passe
-                        </label>
-                        <input
-                            type="password"
-                            id="confirmation"
-                            name="confirmation"
-                            placeholder="Répéter le mot de passe"
-                            minlength="8"
-                            required
-                        >
-                    </div>
+    <div class="password-wrapper">
+        <input
+            type="password"
+            id="confirmation"
+            name="confirmation"
+            placeholder="Répéter le mot de passe"
+            minlength="8"
+            required
+        >
 
+        <button type="button" class="toggle-password"
+            data-target="confirmation"
+            aria-label="Afficher la confirmation du mot de passe">
+            <i class="fa-regular fa-eye"></i>
+        </button>
+    </div>
+</div>
+                    
                 </section>
 
                 <button type="submit" class="submit-btn">
