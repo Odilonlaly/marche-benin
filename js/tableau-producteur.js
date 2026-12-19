@@ -13,6 +13,46 @@ document.addEventListener("DOMContentLoaded", async () => {
         message.style.color = succes ? "#176b3a" : "#c62828";
     }
 
+    // Image de remplacement si aucune photo n'est disponible
+    const avatarDefaut =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120">
+                <rect width="120" height="120" rx="60" fill="#e8f5e9"/>
+                <circle cx="60" cy="43" r="22" fill="#81a98b"/>
+                <path d="M18 112c3-25 19-38 42-38s39 13 42 38"
+                    fill="#81a98b"/>
+            </svg>
+        `);
+
+    // Afficher le nom et la photo dans l'en-tête
+    function afficherEnteteUtilisateur(profil) {
+        const nomElement = document.getElementById("nom-utilisateur");
+        const photoElement = document.getElementById("photo-utilisateur");
+
+        const nom = profil.full_name || "Producteur";
+
+        if (nomElement) {
+            nomElement.textContent = nom;
+        }
+
+        if (photoElement) {
+            photoElement.onerror = () => {
+                photoElement.onerror = null;
+                photoElement.src = avatarDefaut;
+            };
+
+            photoElement.src = profil.avatar_url || avatarDefaut;
+            photoElement.alt = "Photo de " + nom;
+        }
+
+        const bienvenue = document.getElementById("nom-producteur");
+
+        if (bienvenue) {
+            bienvenue.textContent = `Bienvenue, ${nom} !`;
+        }
+    }
+
     // 1. Vérifier la connexion
     const { data: { user }, error: authError } =
         await supabaseClient.auth.getUser();
@@ -24,10 +64,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     utilisateur = user;
 
-    // 2. Vérifier le compte utilisateur
+    // 2. Charger le profil utilisateur
     const { data: profil, error: profilError } = await supabaseClient
         .from("profiles")
-        .select("full_name, account_status")
+        .select("full_name, avatar_url, account_status")
         .eq("id", user.id)
         .single();
 
@@ -37,16 +77,19 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
+    // Afficher immédiatement le nom et la photo
+    afficherEnteteUtilisateur(profil);
+
+    // Vérifier si le compte est suspendu
     if (profil.account_status === "suspended") {
         document.getElementById("nom-producteur").textContent =
             "Votre compte est temporairement suspendu.";
+
         form.querySelectorAll("input, select, textarea, button")
             .forEach(element => element.disabled = true);
+
         return;
     }
-
-    document.getElementById("nom-producteur").textContent =
-        `Bienvenue, ${profil.full_name || "Producteur"} !`;
 
     // 3. Vérifier la validation du producteur
     const { data: demande, error: demandeError } =
@@ -59,10 +102,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (demandeError || !demande ||
         demande.domain !== "producteur" ||
         demande.status !== "verified") {
+
         document.getElementById("nom-producteur").textContent =
             "Votre profil producteur n'est pas validé.";
+
         form.querySelectorAll("input, select, textarea, button")
             .forEach(element => element.disabled = true);
+
         return;
     }
 
@@ -95,6 +141,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     .single();
 
                 if (error) throw error;
+
                 profilVendeur = data;
             }
 
@@ -123,11 +170,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         await preparerProfilVendeur();
     } catch (error) {
         console.error("Erreur profil vendeur :", error);
+
         afficherMessage(
             "Impossible de préparer votre profil vendeur : " + error.message
         );
+
         form.querySelectorAll("input, select, textarea, button")
             .forEach(element => element.disabled = true);
+
         return;
     }
 
@@ -143,8 +193,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (error) {
             console.error("Erreur chargement produits :", error);
+
             listeProduits.textContent =
                 "Impossible de charger vos produits.";
+
             return;
         }
 
@@ -246,23 +298,33 @@ document.addEventListener("DOMContentLoaded", async () => {
         const categorie = document.getElementById("categorie").value;
         const description =
             document.getElementById("description").value.trim();
+
         const quantite = Number(
             document.getElementById("quantite").value
         );
+
         const unite = document.getElementById("unite").value;
         const prix = Number(document.getElementById("prix").value);
+
         const departement =
             document.getElementById("departement-produit").value;
+
         const commune =
             document.getElementById("commune-produit").value.trim();
+
         const village =
             document.getElementById("village-produit").value.trim();
+
         const fichier =
             document.getElementById("image-produit").files[0];
 
         if (!titre || !categorie || !description || !unite ||
             !departement || !commune || quantite <= 0 || prix <= 0) {
-            afficherMessage("Veuillez vérifier tous les champs obligatoires.");
+
+            afficherMessage(
+                "Veuillez vérifier tous les champs obligatoires."
+            );
+
             return;
         }
 
@@ -359,7 +421,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
 
             afficherMessage(
-                error.message || "Une erreur est survenue pendant la publication."
+                error.message ||
+                "Une erreur est survenue pendant la publication."
             );
 
         } finally {
@@ -371,6 +434,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 7. Déconnexion
     document.getElementById("deconnexion-btn")
         .addEventListener("click", async () => {
+
             const { error } = await supabaseClient.auth.signOut();
 
             if (!error) {
@@ -380,9 +444,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         });
 
-    // La messagerie sera connectée lorsque sa structure sera prête.
+    // 8. Messagerie
     document.getElementById("nombre-conversations").textContent = "—";
 
-    // Charger les annonces existantes
+    // 9. Charger les annonces existantes
     await chargerProduits();
 });
