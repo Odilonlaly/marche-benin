@@ -76,8 +76,6 @@ if (formulaireInscription) {
                 );
             }
 
-            alert("Bienvenue sur Marché Bénin ! Votre compte est créé.");
-
             // Redirection vers le profil commun
             window.location.href = "profil.html";
 
