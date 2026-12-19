@@ -69,12 +69,6 @@ if (formulaireInscription) {
                 throw error;
             }
 
-            // Vérification de la session
-            if (!data.session || !data.user) {
-                throw new Error(
-                    "Le compte a été créé, mais aucune session n'a été ouverte. Vérifiez la confirmation e-mail dans Supabase."
-                );
-            }
 
             // Redirection vers le profil commun
             window.location.href = "profil.html";
