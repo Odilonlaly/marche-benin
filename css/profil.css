@@ -1,0 +1,225 @@
+
+/* ==========================================
+   MARCHÉ BÉNIN - ESPACE PERSONNEL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7f4;
+    color: #26352b;
+}
+
+/* HEADER */
+
+.profil-header {
+    background: #ffffff;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5eae6;
+    border-top: 4px solid #D62828;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #27834d;
+}
+
+.logo strong {
+    color: #F5A623;
+}
+
+.logout-btn {
+    background: #ffffff;
+    color: #D62828;
+    border: 1px solid #D62828;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #D62828;
+    color: #ffffff;
+}
+
+/* PAGE */
+
+.profil-page {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.profil-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profil-heading h1 {
+    font-size: 30px;
+    color: #27834d;
+    margin-bottom: 10px;
+}
+
+.profil-heading p {
+    color: #777777;
+    font-size: 15px;
+}
+
+/* CARTE PROFIL */
+
+.profil-card {
+    max-width: 650px;
+    margin: auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+    text-align: center;
+    border-top: 4px solid #F5A623;
+}
+
+/* PHOTO */
+
+.photo-container {
+    width: 135px;
+    height: 135px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #27834d;
+    background: #f4f7f4;
+}
+
+.photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* IDENTITÉ */
+
+.profil-card h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+    color: #26352b;
+}
+
+#telephone-utilisateur {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* INFORMATIONS */
+
+.profil-informations {
+    text-align: left;
+    margin-top: 25px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 25px;
+}
+
+.profil-informations h3 {
+    color: #27834d;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.information {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.information span {
+    color: #777777;
+    font-size: 14px;
+}
+
+.information strong {
+    color: #26352b;
+    font-size: 14px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* BOUTON MODIFICATION */
+
+.edit-btn {
+    width: 100%;
+    margin-top: 28px;
+    padding: 15px;
+    background: #27834d;
+    color: #ffffff;
+    border: none;
+    border-bottom: 3px solid #D62828;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    background: #1e693d;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .profil-header {
+        padding: 14px 5%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logout-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .profil-page {
+        margin: 30px auto;
+        padding: 0 12px;
+    }
+
+    .profil-heading h1 {
+        font-size: 24px;
+    }
+
+    .profil-card {
+        padding: 25px 18px;
+    }
+
+    .photo-container {
+        width: 115px;
+        height: 115px;
+    }
+
+    .information {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .information strong {
+        text-align: left;
+    }
+}
