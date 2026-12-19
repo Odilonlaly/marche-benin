@@ -119,3 +119,32 @@ document.querySelectorAll(".toggle-password").forEach(bouton => {
     });
 
 });
+/* ==========================================
+   AFFICHER / MASQUER LE MOT DE PASSE
+========================================== */
+
+document.querySelectorAll(".toggle-password").forEach((bouton) => {
+
+    bouton.addEventListener("click", () => {
+
+        const cible = bouton.dataset.target;
+        const champ = document.getElementById(cible);
+        const icone = bouton.querySelector("i");
+
+        if (!champ || !icone) return;
+
+        if (champ.type === "password") {
+            champ.type = "text";
+            icone.classList.remove("fa-eye");
+            icone.classList.add("fa-eye-slash");
+            bouton.setAttribute("aria-label", "Masquer le mot de passe");
+        } else {
+            champ.type = "password";
+            icone.classList.remove("fa-eye-slash");
+            icone.classList.add("fa-eye");
+            bouton.setAttribute("aria-label", "Afficher le mot de passe");
+        }
+
+    });
+
+});
