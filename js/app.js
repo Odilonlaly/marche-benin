@@ -1,12 +1,6 @@
 
 /* ==========================================
-   MARCHÉ BÉNIN
-   INSCRIPTION ET GESTION DU MOT DE PASSE
-========================================== */
-
-
-/* ==========================================
-   1. INSCRIPTION D'UN UTILISATEUR
+   MARCHÉ BÉNIN - INSCRIPTION
 ========================================== */
 
 const formulaireInscription = document.getElementById("inscription-form");
@@ -17,27 +11,21 @@ if (formulaireInscription) {
 
         event.preventDefault();
 
-        // Récupération des informations
         const nom = document.getElementById("nom").value.trim();
         const telephone = document.getElementById("telephone").value.trim();
         const email = document.getElementById("email").value.trim();
-        const profil = document.getElementById("profil").value;
-        const departement = document.getElementById("departement").value.trim();
-        const commune = document.getElementById("commune").value.trim();
-        const village = document.getElementById("village").value.trim();
         const motDePasse = document.getElementById("mot-de-passe").value;
+        const confirmation = document.getElementById("confirmation").value;
 
         const bouton = formulaireInscription.querySelector(".submit-btn");
 
-        // Vérification du mot de passe
         if (motDePasse.length < 8) {
             alert("Le mot de passe doit contenir au moins 8 caractères.");
             return;
         }
 
-        // Vérification du profil
-        if (!profil) {
-            alert("Veuillez choisir votre type de profil.");
+        if (motDePasse !== confirmation) {
+            alert("Les deux mots de passe ne correspondent pas.");
             return;
         }
 
@@ -46,7 +34,6 @@ if (formulaireInscription) {
             bouton.disabled = true;
             bouton.textContent = "Création du compte...";
 
-            // Création du compte Supabase
             const { data, error } = await supabaseClient.auth.signUp({
 
                 email: email,
@@ -55,28 +42,23 @@ if (formulaireInscription) {
                 options: {
                     data: {
                         full_name: nom,
-                        phone: telephone,
-                        profile: profil,
-                        departement: departement,
-                        commune: commune,
-                        village: village
+                        phone: telephone
                     }
                 }
 
             });
 
-            if (error) {
-                throw error;
+            if (error) throw error;
+
+            if (!data.session || !data.user) {
+                throw new Error("Aucune session ouverte. Vérifiez la configuration de Supabase.");
             }
 
-
-            // Redirection vers le profil commun
             window.location.href = "profil.html";
 
         } catch (error) {
 
             console.error("Erreur d'inscription :", error);
-
             alert("Impossible de créer le compte : " + error.message);
 
         } finally {
@@ -92,48 +74,32 @@ if (formulaireInscription) {
 
 
 /* ==========================================
-   2. AFFICHER / MASQUER LE MOT DE PASSE
+   AFFICHER / MASQUER LES MOTS DE PASSE
 ========================================== */
 
 document.querySelectorAll(".toggle-password").forEach((bouton) => {
 
     bouton.addEventListener("click", () => {
 
-        const cible = bouton.dataset.target;
-        const champ = document.getElementById(cible);
+        const champ = document.getElementById(bouton.dataset.target);
         const icone = bouton.querySelector("i");
 
         if (!champ || !icone) return;
 
         if (champ.type === "password") {
 
-            // Afficher le mot de passe
             champ.type = "text";
-
-            icone.classList.remove("fa-eye");
-            icone.classList.add("fa-eye-slash");
-
-            bouton.setAttribute(
-                "aria-label",
-                "Masquer le mot de passe"
-            );
+            icone.classList.replace("fa-eye", "fa-eye-slash");
+            bouton.setAttribute("aria-label", "Masquer le mot de passe");
 
         } else {
 
-            // Masquer le mot de passe
             champ.type = "password";
-
-            icone.classList.remove("fa-eye-slash");
-            icone.classList.add("fa-eye");
-
-            bouton.setAttribute(
-                "aria-label",
-                "Afficher le mot de passe"
-            );
+            icone.classList.replace("fa-eye-slash", "fa-eye");
+            bouton.setAttribute("aria-label", "Afficher le mot de passe");
 
         }
 
     });
 
 });
-
