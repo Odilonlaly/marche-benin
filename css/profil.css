@@ -24,7 +24,7 @@ body {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #e5eae6;
-    border-top: 4px solid #D62828;
+    border-top: 4px solid #F5A623;
 }
 
 .logo {
@@ -119,66 +119,85 @@ body {
 #telephone-utilisateur {
     color: #777777;
     font-size: 14px;
-    margin-bottom: 30px;
+    margin-bottom: 5px;
 }
 
-/* INFORMATIONS */
+/* ==========================================
+   CHOIX DU DOMAINE
+========================================== */
 
-.profil-informations {
-    text-align: left;
-    margin-top: 25px;
-    border-top: 1px solid #eeeeee;
-    padding-top: 25px;
+.choix-domaine {
+    margin-top: 45px;
 }
 
-.profil-informations h3 {
+.section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 26px;
+    color: #27834d;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #777777;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* GRILLE DES DOMAINES */
+
+.domaines-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* CARTE DE CHAQUE DOMAINE */
+
+.domaine-card {
+    display: block;
+    background: #ffffff;
+    padding: 28px 22px;
+    border-radius: 12px;
+    border: 1px solid #e5eae6;
+    border-bottom: 4px solid #27834d;
+    text-decoration: none;
+    color: #26352b;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.domaine-card:hover {
+    transform: translateY(-5px);
+    border-bottom-color: #F5A623;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+.domaine-icon {
+    display: block;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.domaine-card h3 {
     color: #27834d;
     font-size: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
-.information {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 15px 0;
-    border-bottom: 1px solid #eeeeee;
-}
-
-.information span {
+.domaine-card p {
     color: #777777;
     font-size: 14px;
+    line-height: 1.6;
 }
 
-.information strong {
-    color: #26352b;
-    font-size: 14px;
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-/* BOUTON MODIFICATION */
-
-.edit-btn {
-    width: 100%;
-    margin-top: 28px;
-    padding: 15px;
-    background: #27834d;
-    color: #ffffff;
-    border: none;
-    border-bottom: 3px solid #D62828;
-    border-radius: 7px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.edit-btn:hover {
-    background: #1e693d;
-}
-
-/* RESPONSIVE */
+/* ==========================================
+   RESPONSIVE - TABLETTES ET TÉLÉPHONES
+========================================== */
 
 @media (max-width: 600px) {
 
@@ -197,7 +216,7 @@ body {
 
     .profil-page {
         margin: 30px auto;
-        padding: 0 12px;
+        padding: 0 15px;
     }
 
     .profil-heading h1 {
@@ -213,13 +232,24 @@ body {
         height: 115px;
     }
 
-    .information {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 7px;
+    .choix-domaine {
+        margin-top: 35px;
     }
 
-    .information strong {
-        text-align: left;
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .domaines-container {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .domaine-card {
+        padding: 25px 18px;
+    }
+
+    .domaine-card h3 {
+        font-size: 17px;
     }
 }
