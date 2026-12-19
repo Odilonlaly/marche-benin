@@ -1,5 +1,12 @@
+
 /* ==========================================
-   MARCHÉ BÉNIN - INSCRIPTION
+   MARCHÉ BÉNIN
+   INSCRIPTION ET GESTION DU MOT DE PASSE
+========================================== */
+
+
+/* ==========================================
+   1. INSCRIPTION D'UN UTILISATEUR
 ========================================== */
 
 const formulaireInscription = document.getElementById("inscription-form");
@@ -10,6 +17,7 @@ if (formulaireInscription) {
 
         event.preventDefault();
 
+        // Récupération des informations
         const nom = document.getElementById("nom").value.trim();
         const telephone = document.getElementById("telephone").value.trim();
         const email = document.getElementById("email").value.trim();
@@ -18,33 +26,27 @@ if (formulaireInscription) {
         const commune = document.getElementById("commune").value.trim();
         const village = document.getElementById("village").value.trim();
         const motDePasse = document.getElementById("mot-de-passe").value;
-        const confirmation = document.getElementById("confirmation").value;
 
         const bouton = formulaireInscription.querySelector(".submit-btn");
 
-        if (motDePasse !== confirmation) {
-            alert("Les deux mots de passe ne correspondent pas.");
-            return;
-        }
-
+        // Vérification du mot de passe
         if (motDePasse.length < 8) {
             alert("Le mot de passe doit contenir au moins 8 caractères.");
             return;
         }
 
-        // Destination selon le profil
-        const destinations = {
-            producteur: "tableau-producteur.html",
-            commercant: "tableau-commercant.html",
-            acheteur: "tableau-acheteur.html",
-            transporteur: "tableau-conducteur.html"
-        };
+        // Vérification du profil
+        if (!profil) {
+            alert("Veuillez choisir votre type de profil.");
+            return;
+        }
 
         try {
 
             bouton.disabled = true;
             bouton.textContent = "Création du compte...";
 
+            // Création du compte Supabase
             const { data, error } = await supabaseClient.auth.signUp({
 
                 email: email,
@@ -67,17 +69,17 @@ if (formulaireInscription) {
                 throw error;
             }
 
-            // Vérifier la création de la session
+            // Vérification de la session
             if (!data.session || !data.user) {
                 throw new Error(
-                    "Le compte a été créé, mais aucune session n'a été ouverte."
+                    "Le compte a été créé, mais aucune session n'a été ouverte. Vérifiez la confirmation e-mail dans Supabase."
                 );
             }
 
             alert("Bienvenue sur Marché Bénin ! Votre compte est créé.");
 
-            // Redirection vers l'espace correspondant
-            window.location.href = destinations[profil];
+            // Redirection vers le profil commun
+            window.location.href = "profil.html";
 
         } catch (error) {
 
@@ -95,32 +97,10 @@ if (formulaireInscription) {
     });
 
 }
-// ==========================================
-// AFFICHER / MASQUER LES MOTS DE PASSE
-// ==========================================
 
-document.querySelectorAll(".toggle-password").forEach(bouton => {
 
-    bouton.addEventListener("click", () => {
-
-        const champ = document.getElementById(bouton.dataset.target);
-        const icone = bouton.querySelector("i");
-
-        if (champ.type === "password") {
-            champ.type = "text";
-            icone.classList.replace("fa-eye", "fa-eye-slash");
-            bouton.setAttribute("aria-label", "Masquer le mot de passe");
-        } else {
-            champ.type = "password";
-            icone.classList.replace("fa-eye-slash", "fa-eye");
-            bouton.setAttribute("aria-label", "Afficher le mot de passe");
-        }
-
-    });
-
-});
 /* ==========================================
-   AFFICHER / MASQUER LE MOT DE PASSE
+   2. AFFICHER / MASQUER LE MOT DE PASSE
 ========================================== */
 
 document.querySelectorAll(".toggle-password").forEach((bouton) => {
@@ -134,17 +114,34 @@ document.querySelectorAll(".toggle-password").forEach((bouton) => {
         if (!champ || !icone) return;
 
         if (champ.type === "password") {
+
+            // Afficher le mot de passe
             champ.type = "text";
+
             icone.classList.remove("fa-eye");
             icone.classList.add("fa-eye-slash");
-            bouton.setAttribute("aria-label", "Masquer le mot de passe");
+
+            bouton.setAttribute(
+                "aria-label",
+                "Masquer le mot de passe"
+            );
+
         } else {
+
+            // Masquer le mot de passe
             champ.type = "password";
+
             icone.classList.remove("fa-eye-slash");
             icone.classList.add("fa-eye");
-            bouton.setAttribute("aria-label", "Afficher le mot de passe");
+
+            bouton.setAttribute(
+                "aria-label",
+                "Afficher le mot de passe"
+            );
+
         }
 
     });
 
 });
+
