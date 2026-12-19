@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mon profil - MARCHÉ BÉNIN</title>
+
+    <link rel="stylesheet" href="../css/mon-profil.css">
+</head>
+
+<body>
+
+    <!-- EN-TÊTE -->
+    <header class="profil-header">
+
+        <div class="logo">
+            <span>MARCHÉ</span>
+            <strong>BÉNIN</strong>
+        </div>
+
+        <nav>
+            <a href="tableau-producteur.html">
+                Retour au tableau de bord
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="mon-profil-container">
+
+        <div class="page-title">
+            <h1>Mon profil</h1>
+            <p>Gérez vos informations personnelles et votre compte.</p>
+        </div>
+
+
+        <!-- PHOTO DE PROFIL -->
+        <section class="profil-section">
+
+            <h2>Ma photo de profil</h2>
+
+            <div class="photo-profil-container">
+
+                <div class="photo-preview">
+
+                    <div id="photo-defaut" class="photo-defaut">
+                        <span>👤</span>
+                    </div>
+
+                    <img
+                        id="photo-preview"
+                        src=""
+                        alt="Photo de profil"
+                        hidden
+                    >
+
+                </div>
+
+                <div class="photo-actions">
+
+                    <p>Ajoutez une photo pour personnaliser votre profil.</p>
+
+                    <label for="photo-input" class="btn-photo">
+                        Choisir une photo
+                    </label>
+
+                    <input
+                        type="file"
+                        id="photo-input"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                    <small>Formats acceptés : JPG, PNG, WEBP. Maximum 5 Mo.</small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATIONS PERSONNELLES -->
+        <section class="profil-section">
+
+            <h2>Informations personnelles</h2>
+
+            <form id="mon-profil-form">
+
+                <div class="form-group">
+
+                    <label for="nom-complet">Nom et prénom</label>
+
+                    <input
+                        type="text"
+                        id="nom-complet"
+                        placeholder="Votre nom et prénom"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="telephone">Numéro de téléphone</label>
+
+                    <input
+                        type="tel"
+                        id="telephone"
+                        placeholder="Votre numéro de téléphone"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Adresse e-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        readonly
+                    >
+
+                    <small>
+                        L'adresse e-mail est utilisée pour la connexion.
+                    </small>
+
+                </div>
+
+
+                <h3>Ma localisation</h3>
+
+                <div class="form-group">
+
+                    <label for="departement">Département</label>
+
+                    <input
+                        type="text"
+                        id="departement"
+                        placeholder="Votre département"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="commune">Commune</label>
+
+                    <input
+                        type="text"
+                        id="commune"
+                        placeholder="Votre commune"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="arrondissement">Arrondissement</label>
+
+                    <input
+                        type="text"
+                        id="arrondissement"
+                        placeholder="Votre arrondissement"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="village">Village ou quartier</label>
+
+                    <input
+                        type="text"
+                        id="village"
+                        placeholder="Votre village ou quartier"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DOMAINE FIXE -->
+                <div class="domaine-container">
+
+                    <h3>Mon domaine d'activité</h3>
+
+                    <div class="domaine-info">
+
+                        <span class="domaine-icon">🌱</span>
+
+                        <div>
+                            <strong id="domaine-actuel">
+                                Chargement...
+                            </strong>
+
+                            <small>
+                                Domaine définitif de ce compte.
+                                Il ne peut pas être modifié.
+                            </small>
+                        </div>
+
+                        <span class="statut-domaine" id="statut-domaine">
+                            Chargement...
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div
+                    id="profil-message"
+                    class="profil-message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- ENREGISTREMENT -->
+                <button type="submit" id="enregistrer-btn">
+                    Enregistrer les modifications
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/mon-profil.js"></script>
+
+</body>
+</html>
