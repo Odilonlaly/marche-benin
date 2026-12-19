@@ -253,22 +253,48 @@ body {
         font-size: 17px;
     }
 }
-/* BOUTON CHOISIR */
+/* ==========================================
+   BOUTON CHOISIR - BIEN VISIBLE
+========================================== */
 
 .choisir-btn {
-    display: inline-block;
-    margin-top: 22px;
-    padding: 12px 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 150px;
+    padding: 15px 35px;
+    margin-top: 25px;
+
     background: #F5A623;
     color: #ffffff;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: bold;
-    text-decoration: none;
-    transition: 0.3s;
+
+    border: 2px solid #27834d;
+    border-radius: 10px;
+
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+
+    transition: all 0.3s ease;
 }
 
 .domaine-card:hover .choisir-btn {
     background: #27834d;
+    color: #ffffff;
+    border-color: #F5A623;
     transform: scale(1.05);
+}
+
+/* Adaptation téléphone */
+
+@media (max-width: 600px) {
+    .choisir-btn {
+        min-width: 170px;
+        padding: 16px 35px;
+        font-size: 19px;
+        border-width: 2px;
+    }
 }
