@@ -30,8 +30,6 @@ if (formulaireConnexion) {
                 throw error;
             }
 
-            alert("Connexion réussie ! Bienvenue sur Marché Bénin.");
-
             // Redirection après connexion
             window.location.href = "profil.html";
 
