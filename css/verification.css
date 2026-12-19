@@ -1,0 +1,254 @@
+
+/* =================================
+   CONFIGURATION GÉNÉRALE
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f4;
+    color: #26352b;
+    min-height: 100vh;
+}
+
+/* =================================
+   EN-TÊTE
+================================= */
+
+.verification-header {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 6%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #238447;
+}
+
+.logo strong {
+    color: #ed8b24;
+}
+
+.retour-btn {
+    text-decoration: none;
+    color: #238447;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 18px;
+    border: 1px solid #238447;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.retour-btn:hover {
+    background: #238447;
+    color: #ffffff;
+}
+
+/* =================================
+   CONTENU PRINCIPAL
+================================= */
+
+.verification-container {
+    width: 100%;
+    padding: 45px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.verification-card {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* =================================
+   TITRES
+================================= */
+
+.verification-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    background: #e9f5ec;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.verification-card h1 {
+    text-align: center;
+    color: #1f713b;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.description {
+    text-align: center;
+    color: #68756c;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* =================================
+   FORMULAIRE
+================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #34463a;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d5ded7;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #26352b;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #238447;
+    box-shadow: 0 0 0 3px rgba(35, 132, 71, 0.10);
+}
+
+.form-group input[type="file"] {
+    padding: 10px;
+    background: #f8faf8;
+    cursor: pointer;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 7px;
+    color: #78847b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =================================
+   MESSAGE
+================================= */
+
+#message-verification {
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =================================
+   BOUTON
+================================= */
+
+#valider-verification {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #238447;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#valider-verification:hover {
+    background: #176a35;
+}
+
+#valider-verification:disabled {
+    background: #8da995;
+    cursor: not-allowed;
+}
+
+/* =================================
+   RESPONSIVE MOBILE
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    .verification-header {
+        min-height: 65px;
+        padding: 12px 15px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .retour-btn {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .verification-container {
+        padding: 25px 12px;
+    }
+
+    .verification-card {
+        padding: 25px 18px;
+        border-radius: 9px;
+    }
+
+    .verification-card h1 {
+        font-size: 21px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 14px;
+    }
+}
