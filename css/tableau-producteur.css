@@ -383,3 +383,13 @@ body {
         font-size: 10px;
     }
 }
+#photo-utilisateur {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    display: block;
+    overflow: hidden;
+    border: 2px solid white;
+}
