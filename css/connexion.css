@@ -1,0 +1,155 @@
+
+/* =====================================
+   MARCHÉ BÉNIN - PAGE CONNEXION
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7f4;
+    color: #26352b;
+}
+
+.connexion-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.connexion-container {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    padding: 40px 35px;
+    border-radius: 12px;
+    border-top: 5px solid #D62828;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    text-align: center;
+    font-size: 27px;
+    font-weight: bold;
+    color: #27834d;
+    margin-bottom: 25px;
+}
+
+.logo strong {
+    color: #F5A623;
+}
+
+.logo::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    margin: 10px auto 0;
+    background: linear-gradient(
+        to right,
+        #27834d 33.33%,
+        #F5A623 33.33%,
+        #F5A623 66.66%,
+        #D62828 66.66%
+    );
+}
+
+h1 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+    color: #26352b;
+}
+
+.intro {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8dfd9;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #27834d;
+    box-shadow: 0 0 0 3px rgba(39, 131, 77, 0.1);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-bottom: 3px solid #D62828;
+    border-radius: 7px;
+    background: #27834d;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #1e693d;
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+}
+
+.register-link a {
+    color: #27834d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .connexion-container {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
