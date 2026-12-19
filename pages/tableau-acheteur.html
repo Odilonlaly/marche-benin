@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Espace acheteur Marché Bénin.">
+    <title>Mon espace acheteur | Marché Bénin</title>
+    <link rel="stylesheet" href="../css/tableau-acheteur.css">
+</head>
+
+<body>
+
+<header class="dashboard-header">
+    <div class="logo">
+        <span>MARCHÉ</span>
+        <strong>BÉNIN</strong>
+    </div>
+
+    <nav class="dashboard-nav">
+        <a href="mon-profil.html">Mon profil</a>
+
+        <div class="utilisateur-connecte">
+            <img
+                id="photo-utilisateur"
+                src=""
+                alt="Photo de profil"
+            >
+
+            <span id="nom-utilisateur">Chargement...</span>
+        </div>
+
+        <button id="deconnexion-btn" type="button">
+            Déconnexion
+        </button>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <!-- BIENVENUE -->
+    <section class="welcome-section">
+        <h1>Mon espace acheteur</h1>
+        <p>Bienvenue sur votre espace d'achat agricole.</p>
+        <p id="nom-acheteur">Chargement de votre profil...</p>
+    </section>
+
+    <!-- STATISTIQUES -->
+    <section class="dashboard-stats">
+
+        <article class="stat-card">
+            <h3>Produits disponibles</h3>
+            <p id="nombre-produits">0</p>
+        </article>
+
+        <article class="stat-card">
+            <h3>Mes demandes</h3>
+            <p id="nombre-demandes">0</p>
+        </article>
+
+        <article class="stat-card">
+            <h3>Mes conversations</h3>
+            <p id="nombre-conversations">0</p>
+        </article>
+
+    </section>
+
+    <!-- RECHERCHE DE PRODUITS -->
+    <section class="dashboard-section">
+
+        <h2>Rechercher un produit</h2>
+
+        <form id="form-recherche">
+
+            <label for="recherche-produit">
+                Nom du produit
+            </label>
+
+            <input
+                type="search"
+                id="recherche-produit"
+                placeholder="Exemple : Maïs, tomate, soja..."
+            >
+
+            <label for="categorie-recherche">
+                Catégorie
+            </label>
+
+            <select id="categorie-recherche">
+                <option value="">Toutes les catégories</option>
+                <option value="Céréales">Céréales</option>
+                <option value="Légumineuses">Légumineuses</option>
+                <option value="Tubercules">Tubercules</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Légumes">Légumes</option>
+                <option value="Produits animaux">Produits animaux</option>
+                <option value="Autres">Autres</option>
+            </select>
+
+            <label for="departement-recherche">
+                Département
+            </label>
+
+            <select id="departement-recherche">
+                <option value="">Tous les départements</option>
+                <option>Alibori</option>
+                <option>Atacora</option>
+                <option>Atlantique</option>
+                <option>Borgou</option>
+                <option>Collines</option>
+                <option>Couffo</option>
+                <option>Donga</option>
+                <option>Littoral</option>
+                <option>Mono</option>
+                <option>Ouémé</option>
+                <option>Plateau</option>
+                <option>Zou</option>
+            </select>
+
+            <label for="commune-recherche">
+                Commune
+            </label>
+
+            <input
+                type="text"
+                id="commune-recherche"
+                placeholder="Exemple : Abomey-Calavi"
+            >
+
+            <label for="prix-maximum">
+                Prix maximum (FCFA)
+            </label>
+
+            <input
+                type="number"
+                id="prix-maximum"
+                min="0"
+                placeholder="Votre budget maximum"
+            >
+
+            <button type="submit" id="rechercher-btn">
+                Rechercher
+            </button>
+
+            <button type="button" id="reinitialiser-btn">
+                Réinitialiser les filtres
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- PRODUITS DISPONIBLES -->
+    <section class="dashboard-section">
+
+        <h2>Produits disponibles sur le marché</h2>
+
+        <div id="liste-produits">
+            <p>Chargement des produits...</p>
+        </div>
+
+    </section>
+
+    <!-- MES DEMANDES -->
+    <section class="dashboard-section">
+
+        <h2>Mes demandes de contact</h2>
+
+        <div id="liste-demandes">
+            <p>Vos demandes apparaîtront ici.</p>
+        </div>
+
+    </section>
+
+    <!-- MES CONVERSATIONS -->
+    <section class="dashboard-section">
+
+        <h2>Mes conversations</h2>
+
+        <div id="liste-conversations">
+            <p>La messagerie sera bientôt disponible.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/tableau-acheteur.js"></script>
+
+</body>
+</html>
