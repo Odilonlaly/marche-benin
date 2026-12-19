@@ -172,9 +172,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             bouton.textContent = "Demande envoyée";
 
             setTimeout(() => {
-                window.location.href = "profil.html";
-            }, 2500);
+    window.location.href = "tableau-producteur.html";
+}, 1500);
 
+    
         } catch (error) {
             console.error("Erreur de vérification producteur :", error);
 
