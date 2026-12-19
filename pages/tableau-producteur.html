@@ -10,14 +10,26 @@
 </head>
 <body>
 
+
 <header class="dashboard-header">
     <div class="logo">
         <span>MARCHÉ</span>
         <strong>BÉNIN</strong>
     </div>
 
-    <nav>
+    <nav class="dashboard-nav">
         <a href="mon-profil.html">Mon profil</a>
+
+        <div class="utilisateur-connecte">
+            <img
+                id="photo-utilisateur"
+                src="../images/avatar-defaut.png"
+                alt="Photo de profil"
+            >
+
+            <span id="nom-utilisateur">Chargement...</span>
+        </div>
+
         <button id="deconnexion-btn">Déconnexion</button>
     </nav>
 </header>
