@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Votre espace personnel sur Marché Bénin.">
+
+    <title>Mon Profil | Marché Bénin</title>
+
+    <link rel="stylesheet" href="../css/profil.css">
+</head>
+
+<body>
+
+    <header class="profil-header">
+        <div class="logo">
+            <span>MARCHÉ</span>
+            <strong>BÉNIN</strong>
+        </div>
+
+        <button id="deconnexion-btn" class="logout-btn">
+            Déconnexion
+        </button>
+    </header>
+
+    <main class="profil-page">
+
+        <div class="profil-heading">
+            <h1>Mon espace personnel</h1>
+            <p>Bienvenue sur votre espace Marché Bénin.</p>
+        </div>
+
+        <section class="profil-card">
+
+            <div class="photo-container">
+                <img
+                    id="photo-profil"
+                    src="../images/avatar-default.png"
+                    alt="Photo de profil"
+                >
+            </div>
+
+            <h2 id="nom-utilisateur">Chargement...</h2>
+
+            <p id="telephone-utilisateur"></p>
+
+            <div class="profil-informations">
+
+                <h3>Mes informations</h3>
+
+                <div class="information">
+                    <span>Type de compte</span>
+                    <strong id="type-utilisateur">Chargement...</strong>
+                </div>
+
+                <div class="information">
+                    <span>Département</span>
+                    <strong id="departement-utilisateur">Chargement...</strong>
+                </div>
+
+                <div class="information">
+                    <span>Commune</span>
+                    <strong id="commune-utilisateur">Chargement...</strong>
+                </div>
+
+                <div class="information">
+                    <span>Village / Arrondissement</span>
+                    <strong id="village-utilisateur">Chargement...</strong>
+                </div>
+
+            </div>
+
+            <button id="modifier-profil-btn" class="edit-btn">
+                Modifier mon profil
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/profil.js"></script>
+
+</body>
+</html>
