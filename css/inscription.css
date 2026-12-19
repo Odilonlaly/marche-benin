@@ -1,0 +1,201 @@
+
+/* =================================
+   MARCHÉ BÉNIN - INSCRIPTION
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f4;
+    color: #26382d;
+}
+
+.inscription-page {
+    min-height: 100vh;
+    padding: 40px 15px;
+}
+
+.inscription-container {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    padding: 40px 45px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* LOGO */
+
+.logo {
+    text-align: center;
+    font-size: 29px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.logo span {
+    color: #27834d;
+}
+
+.logo strong {
+    color: #f5a623;
+}
+
+/* TITRES */
+
+h1 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.intro {
+    text-align: center;
+    color: #718078;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* SECTIONS */
+
+.form-section {
+    margin-bottom: 28px;
+}
+
+.form-section h2 {
+    font-size: 17px;
+    color: #27834d;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e7e3;
+}
+
+/* CHAMPS */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #d5ddd7;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #27834d;
+    box-shadow: 0 0 0 3px rgba(39, 131, 77, 0.10);
+}
+
+/* BOUTON */
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #27834d;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #1d683c;
+}
+
+/* CONNEXION */
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #58665d;
+}
+
+.login-link a {
+    color: #27834d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .inscription-page {
+        padding: 15px 10px;
+    }
+
+    .inscription-container {
+        padding: 30px 20px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+/* IDENTITÉ VISUELLE DU BÉNIN */
+
+.inscription-container {
+    border-top: 5px solid #D62828;
+}
+
+.form-section h2 {
+    border-left: 4px solid #D62828;
+    padding-left: 10px;
+}
+
+.submit-btn {
+    border-bottom: 3px solid #D62828;
+}
+
+.logo {
+    position: relative;
+}
+
+.logo::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    margin: 10px auto 0;
+    background: linear-gradient(
+        to right,
+        #27834d 33.33%,
+        #F5A623 33.33%,
+        #F5A623 66.66%,
+        #D62828 66.66%
+    );
+}
