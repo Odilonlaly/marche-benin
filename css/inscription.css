@@ -223,3 +223,33 @@ h1 {
     cursor: pointer;
     padding: 5px;
 }
+/* ==========================================
+   CHAMP MOT DE PASSE AVEC BOUTON ŒIL
+========================================== */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 50px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #555;
+    font-size: 18px;
+    padding: 5px;
+}
+
+.toggle-password:hover {
+    color: #f28c28;
+}
