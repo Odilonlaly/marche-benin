@@ -1,0 +1,165 @@
+
+/* ======================================
+   ADMINISTRATION - MARCHÉ BÉNIN
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f4;
+    color: #26352b;
+}
+
+/* EN-TÊTE */
+
+.admin-header {
+    background: #176b3a;
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-header h1 {
+    font-size: 24px;
+}
+
+.admin-header p {
+    font-size: 14px;
+}
+
+.admin-header button {
+    background: #f28c28;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* CONTENU PRINCIPAL */
+
+.admin-container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.admin-welcome {
+    margin-bottom: 25px;
+}
+
+.admin-welcome h2 {
+    margin-bottom: 8px;
+    color: #176b3a;
+}
+
+/* STATISTIQUES */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 5px solid #f28c28;
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #176b3a;
+}
+
+/* SECTIONS */
+
+.admin-section {
+    background: white;
+    padding: 24px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.admin-section h2 {
+    color: #176b3a;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* FORMULAIRE */
+
+#notification-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#notification-form input,
+#notification-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#notification-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#notification-form button {
+    background: #176b3a;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* MESSAGE */
+
+#admin-message {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-section {
+        padding: 16px;
+    }
+}
