@@ -1,0 +1,273 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f4;
+    color: #26332a;
+}
+
+/* EN-TÊTE */
+
+.dashboard-header {
+    background: #176b3a;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    gap: 5px;
+    font-size: 21px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo strong {
+    color: #f28c28;
+}
+
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.utilisateur-connecte {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+#photo-utilisateur {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+#nom-utilisateur {
+    font-size: 14px;
+    font-weight: bold;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dashboard-header button {
+    background: #f28c28;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* CONTENU */
+
+.dashboard-container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 30px auto;
+}
+
+.welcome-section,
+.dashboard-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.welcome-section h1 {
+    color: #176b3a;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    line-height: 1.6;
+}
+
+#nom-acheteur {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* STATISTIQUES */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.stat-card h3 {
+    color: #66736a;
+    font-size: 15px;
+}
+
+.stat-card p {
+    color: #176b3a;
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* TITRES DES SECTIONS */
+
+.dashboard-section h2 {
+    color: #176b3a;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5eee7;
+    padding-bottom: 12px;
+}
+
+/* FORMULAIRE DE RECHERCHE */
+
+#form-recherche label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+#form-recherche input,
+#form-recherche select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd8ce;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+    color: #26332a;
+}
+
+#form-recherche button {
+    padding: 13px 18px;
+    margin-top: 18px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#rechercher-btn {
+    background: #176b3a;
+    color: white;
+}
+
+#reinitialiser-btn {
+    background: #e9eee9;
+    color: #26332a;
+}
+
+/* PRODUITS */
+
+.produit-card {
+    border: 1px solid #e0e8e0;
+    border-radius: 9px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.produit-card img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+.produit-card h3 {
+    color: #176b3a;
+    margin-bottom: 10px;
+}
+
+.produit-card p {
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .dashboard-header {
+        padding: 14px 4%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .dashboard-nav {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    #photo-utilisateur {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    #nom-utilisateur {
+        max-width: 85px;
+        font-size: 12px;
+    }
+
+    .dashboard-header button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .dashboard-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section,
+    .dashboard-section {
+        padding: 18px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    #form-recherche button {
+        width: 100%;
+        margin-right: 0;
+    }
+}
