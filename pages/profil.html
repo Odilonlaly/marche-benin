@@ -15,6 +15,7 @@
 <body>
 
     <header class="profil-header">
+
         <div class="logo">
             <span>MARCHÉ</span>
             <strong>BÉNIN</strong>
@@ -23,6 +24,7 @@
         <button id="deconnexion-btn" class="logout-btn">
             Déconnexion
         </button>
+
     </header>
 
     <main class="profil-page">
@@ -31,6 +33,8 @@
             <h1>Mon espace personnel</h1>
             <p>Bienvenue sur votre espace Marché Bénin.</p>
         </div>
+
+        <!-- INFORMATIONS PERSONNELLES -->
 
         <section class="profil-card">
 
@@ -46,39 +50,98 @@
 
             <p id="telephone-utilisateur"></p>
 
-            <div class="profil-informations">
+        </section>
 
-                <h3>Mes informations</h3>
 
-                <div class="information">
-                    <span>Type de compte</span>
-                    <strong id="type-utilisateur">Chargement...</strong>
-                </div>
+        <!-- CHOIX DU DOMAINE -->
 
-                <div class="information">
-                    <span>Département</span>
-                    <strong id="departement-utilisateur">Chargement...</strong>
-                </div>
+        <section class="choix-domaine">
 
-                <div class="information">
-                    <span>Commune</span>
-                    <strong id="commune-utilisateur">Chargement...</strong>
-                </div>
+            <div class="section-heading">
 
-                <div class="information">
-                    <span>Village / Arrondissement</span>
-                    <strong id="village-utilisateur">Chargement...</strong>
-                </div>
+                <h2>Quel est votre domaine ?</h2>
+
+                <p>
+                    Choisissez le domaine correspondant à votre activité
+                    sur Marché Bénin.
+                </p>
 
             </div>
 
-            <button id="modifier-profil-btn" class="edit-btn">
-                Modifier mon profil
-            </button>
+            <div class="domaines-container">
+
+                <!-- PRODUCTEUR -->
+
+                <a href="verification-producteur.html"
+                   class="domaine-card">
+
+                    <span class="domaine-icon">🌾</span>
+
+                    <h3>Je suis producteur</h3>
+
+                    <p>
+                        Je produis des produits agricoles et je souhaite
+                        les vendre.
+                    </p>
+
+                </a>
+
+
+                <!-- COMMERÇANT -->
+
+                <a href="verification-commercant.html"
+                   class="domaine-card">
+
+                    <span class="domaine-icon">🏪</span>
+
+                    <h3>Je suis commerçant</h3>
+
+                    <p>
+                        Je commercialise des produits agricoles.
+                    </p>
+
+                </a>
+
+
+                <!-- ACHETEUR -->
+
+                <a href="verification-acheteur.html"
+                   class="domaine-card">
+
+                    <span class="domaine-icon">🛒</span>
+
+                    <h3>Je suis acheteur / consommateur</h3>
+
+                    <p>
+                        Je souhaite acheter des produits agricoles.
+                    </p>
+
+                </a>
+
+
+                <!-- CONDUCTEUR -->
+
+                <a href="verification-conducteur.html"
+                   class="domaine-card">
+
+                    <span class="domaine-icon">🚚</span>
+
+                    <h3>Je suis conducteur</h3>
+
+                    <p>
+                        Je souhaite transporter des produits agricoles.
+                    </p>
+
+                </a>
+
+            </div>
 
         </section>
 
     </main>
+
+
+    <!-- SCRIPTS -->
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/supabase.js"></script>
