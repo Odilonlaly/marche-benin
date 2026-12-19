@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vérification du compte conducteur sur Marché Bénin.">
+
+    <title>Vérification conducteur | Marché Bénin</title>
+
+    <link rel="stylesheet" href="../css/verification.css">
+</head>
+
+<body>
+
+    <header class="verification-header">
+        <a href="profil.html" class="logo">
+            <span>MARCHÉ</span>
+            <strong>BÉNIN</strong>
+        </a>
+
+        <a href="profil.html" class="retour-btn">Retour au profil</a>
+    </header>
+
+    <main class="verification-container">
+
+        <section class="verification-card">
+
+            <div class="verification-icon">🚚</div>
+
+            <h1>Vérification du compte conducteur</h1>
+
+            <p class="description">
+                Renseignez vos informations personnelles et celles de votre
+                véhicule pour demander la validation de votre compte.
+            </p>
+
+            <form id="form-verification-conducteur">
+
+                <div class="form-group">
+                    <label for="cip-number">Numéro CIP *</label>
+                    <input
+                        type="text"
+                        id="cip-number"
+                        name="cip_number"
+                        placeholder="Votre numéro CIP"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="departement">Département *</label>
+                    <select id="departement" name="departement" required>
+                        <option value="">Choisir un département</option>
+                        <option>Alibori</option>
+                        <option>Atacora</option>
+                        <option>Atlantique</option>
+                        <option>Borgou</option>
+                        <option>Collines</option>
+                        <option>Couffo</option>
+                        <option>Donga</option>
+                        <option>Littoral</option>
+                        <option>Mono</option>
+                        <option>Ouémé</option>
+                        <option>Plateau</option>
+                        <option>Zou</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="commune">Commune *</label>
+                    <input
+                        type="text"
+                        id="commune"
+                        name="commune"
+                        placeholder="Votre commune"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="arrondissement">Arrondissement *</label>
+                    <input
+                        type="text"
+                        id="arrondissement"
+                        name="arrondissement"
+                        placeholder="Votre arrondissement"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="village">Village ou quartier *</label>
+                    <input
+                        type="text"
+                        id="village"
+                        name="village"
+                        placeholder="Votre village ou quartier"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="type-vehicule">Type de véhicule *</label>
+                    <select id="type-vehicule" name="vehicle_type" required>
+                        <option value="">Choisir un véhicule</option>
+                        <option value="Moto">Moto</option>
+                        <option value="Tricycle">Tricycle</option>
+                        <option value="Voiture">Voiture</option>
+                        <option value="Camionnette">Camionnette</option>
+                        <option value="Camion">Camion</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="immatriculation">Immatriculation du véhicule *</label>
+                    <input
+                        type="text"
+                        id="immatriculation"
+                        name="vehicle_registration"
+                        placeholder="Exemple : AB 1234 RB"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="permis-number">Numéro du permis de conduire *</label>
+                    <input
+                        type="text"
+                        id="permis-number"
+                        name="permit_number"
+                        placeholder="Numéro de votre permis"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="permis-category">Catégorie du permis *</label>
+                    <select id="permis-category" name="permit_category" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cip-document">Photo ou copie de votre CIP *</label>
+                    <input
+                        type="file"
+                        id="cip-document"
+                        name="cip_document"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                    >
+                    <small>Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="permis-document">Photo ou copie de votre permis *</label>
+                    <input
+                        type="file"
+                        id="permis-document"
+                        name="permit_document"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                    >
+                    <small>Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo.</small>
+                </div>
+
+                <div id="message-verification" role="status"></div>
+
+                <button type="submit" id="valider-verification">
+                    Soumettre ma vérification
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/verification-conducteur.js"></script>
+
+</body>
+</html>
