@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vérification du compte commerçant sur Marché Bénin.">
+
+    <title>Vérification commerçant | Marché Bénin</title>
+
+    <link rel="stylesheet" href="../css/verification.css">
+</head>
+
+<body>
+
+    <header class="verification-header">
+        <a href="profil.html" class="logo">
+            <span>MARCHÉ</span>
+            <strong>BÉNIN</strong>
+        </a>
+
+        <a href="profil.html" class="retour-btn">Retour au profil</a>
+    </header>
+
+    <main class="verification-container">
+
+        <section class="verification-card">
+
+            <div class="verification-icon">🏪</div>
+
+            <h1>Vérification du compte commerçant</h1>
+
+            <p class="description">
+                Renseignez les informations de votre activité commerciale
+                pour demander la validation de votre compte.
+            </p>
+
+            <form id="form-verification-commercant">
+
+                <div class="form-group">
+                    <label for="nom-commerce">Nom du commerce *</label>
+                    <input
+                        type="text"
+                        id="nom-commerce"
+                        name="nom_commerce"
+                        placeholder="Nom de votre commerce"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cip-number">Numéro CIP *</label>
+                    <input
+                        type="text"
+                        id="cip-number"
+                        name="cip_number"
+                        placeholder="Votre numéro CIP"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="departement">Département *</label>
+                    <select id="departement" name="departement" required>
+                        <option value="">Choisir un département</option>
+                        <option>Alibori</option>
+                        <option>Atacora</option>
+                        <option>Atlantique</option>
+                        <option>Borgou</option>
+                        <option>Collines</option>
+                        <option>Couffo</option>
+                        <option>Donga</option>
+                        <option>Littoral</option>
+                        <option>Mono</option>
+                        <option>Ouémé</option>
+                        <option>Plateau</option>
+                        <option>Zou</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="commune">Commune *</label>
+                    <input
+                        type="text"
+                        id="commune"
+                        name="commune"
+                        placeholder="Votre commune"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="arrondissement">Arrondissement *</label>
+                    <input
+                        type="text"
+                        id="arrondissement"
+                        name="arrondissement"
+                        placeholder="Votre arrondissement"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="village">Village ou quartier *</label>
+                    <input
+                        type="text"
+                        id="village"
+                        name="village"
+                        placeholder="Votre village ou quartier"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cip-document">Photo ou copie de votre CIP *</label>
+                    <input
+                        type="file"
+                        id="cip-document"
+                        name="cip_document"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                    >
+                    <small>Formats acceptés : JPG, PNG et WEBP. Maximum 5 Mo.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="description-commerce">Description de votre commerce</label>
+                    <textarea
+                        id="description-commerce"
+                        name="description"
+                        rows="4"
+                        placeholder="Présentez brièvement votre activité..."
+                    ></textarea>
+                </div>
+
+                <div id="message-verification" role="status"></div>
+
+                <button type="submit" id="valider-verification">
+                    Soumettre ma vérification
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/verification-commercant.js"></script>
+
+</body>
+</html>
