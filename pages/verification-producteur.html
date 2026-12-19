@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vérification du profil producteur sur Marché Bénin.">
+    <title>Vérification Producteur | Marché Bénin</title>
+    <link rel="stylesheet" href="../css/verification.css">
+</head>
+
+<body>
+
+<header class="verification-header">
+    <div class="logo">
+        <span>MARCHÉ</span>
+        <strong>BÉNIN</strong>
+    </div>
+    <a href="profil.html">Retour au profil</a>
+</header>
+
+<main class="verification-container">
+
+    <section class="verification-heading">
+        <h1>Vérification du profil producteur</h1>
+        <p>
+            Complétez les informations suivantes pour activer
+            votre espace producteur sur Marché Bénin.
+        </p>
+    </section>
+
+    <form id="form-producteur">
+
+        <h2>Informations personnelles</h2>
+
+        <label for="nom">Nom et prénom</label>
+        <input type="text" id="nom" readonly>
+
+        <label for="telephone">Téléphone</label>
+        <input type="tel" id="telephone" readonly>
+
+        <h2>Localisation</h2>
+
+        <label for="departement">Département *</label>
+        <select id="departement" required>
+            <option value="">Choisir le département</option>
+            <option>Alibori</option>
+            <option>Atacora</option>
+            <option>Atlantique</option>
+            <option>Borgou</option>
+            <option>Collines</option>
+            <option>Couffo</option>
+            <option>Donga</option>
+            <option>Littoral</option>
+            <option>Mono</option>
+            <option>Ouémé</option>
+            <option>Plateau</option>
+            <option>Zou</option>
+        </select>
+
+        <label for="commune">Commune *</label>
+        <input type="text" id="commune" required>
+
+        <label for="arrondissement">Arrondissement *</label>
+        <input type="text" id="arrondissement" required>
+
+        <label for="village">Village ou quartier *</label>
+        <input type="text" id="village" required>
+
+        <h2>Document d'identification</h2>
+
+        <label for="cip">Numéro CIP *</label>
+        <input type="text" id="cip" required>
+
+        <label for="document-cip">Photo ou scan de votre CIP *</label>
+        <input
+            type="file"
+            id="document-cip"
+            accept="image/jpeg,image/png,image/webp"
+            required
+        >
+
+        <small>Formats acceptés : JPG, PNG et WEBP. Taille maximale : 5 Mo.</small>
+
+        <button type="submit" id="soumettre-btn">
+            Soumettre ma demande
+        </button>
+
+        <p id="form-message"></p>
+
+    </form>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/verification-producteur.js"></script>
+
+</body>
+</html>
