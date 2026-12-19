@@ -199,3 +199,27 @@ h1 {
         #D62828 66.66%
     );
 }
+/* AFFICHER / MASQUER LE MOT DE PASSE */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #27834d;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+}
