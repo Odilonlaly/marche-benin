@@ -1,7 +1,7 @@
 
-// ==========================================
-// MARCHÉ BÉNIN - GESTION DU PROFIL
-// ==========================================
+/* ==========================================
+   MARCHÉ BÉNIN - GESTION DU PROFIL
+========================================== */
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -23,76 +23,65 @@ document.addEventListener("DOMContentLoaded", async () => {
         .maybeSingle();
 
     if (profilError) {
-        console.error("Erreur profil :", profilError.message);
+        console.error("Erreur lors du chargement du profil :", profilError.message);
     }
 
-    // Récupérer les informations du vendeur
-    const { data: vendeur, error: vendeurError } = await supabaseClient
-        .from("seller_profiles")
-        .select("seller_type, departement, commune, village")
-        .eq("id", user.id)
-        .maybeSingle();
+    // Afficher le nom
+    const nomUtilisateur = document.getElementById("nom-utilisateur");
 
-    if (vendeurError) {
-        console.error("Erreur vendeur :", vendeurError.message);
+    if (nomUtilisateur) {
+        nomUtilisateur.textContent =
+            profil?.full_name ||
+            user.user_metadata?.full_name ||
+            "Nom non renseigné";
     }
 
-    // Métadonnées transmises lors de l'inscription
-    const metadata = user.user_metadata || {};
+    // Afficher le téléphone
+    const telephoneUtilisateur =
+        document.getElementById("telephone-utilisateur");
 
-    // Afficher les informations
-    document.getElementById("nom-utilisateur").textContent =
-        profil?.full_name || "Nom non renseigné";
-
-    document.getElementById("telephone-utilisateur").textContent =
-        profil?.phone || "Téléphone non renseigné";
-
-    document.getElementById("type-utilisateur").textContent =
-        vendeur?.seller_type || metadata.profile || "Non renseigné";
-
-    document.getElementById("departement-utilisateur").textContent =
-        vendeur?.departement || metadata.departement || "Non renseigné";
-
-    document.getElementById("commune-utilisateur").textContent =
-        vendeur?.commune || metadata.commune || "Non renseignée";
-
-    document.getElementById("village-utilisateur").textContent =
-        vendeur?.village || metadata.village || "Non renseigné";
+    if (telephoneUtilisateur) {
+        telephoneUtilisateur.textContent =
+            profil?.phone ||
+            user.user_metadata?.phone ||
+            "Téléphone non renseigné";
+    }
 
     // Afficher la photo de profil
     const photo = document.getElementById("photo-profil");
 
-    photo.src = profil?.avatar_url || "../images/avatar-default.png";
+    if (photo) {
+        photo.src = profil?.avatar_url || "../images/avatar-default.png";
 
-    photo.onerror = () => {
-        photo.src = "../images/avatar-default.png";
-    };
+        photo.onerror = () => {
+            photo.src = "../images/avatar-default.png";
+        };
+    }
 
-    // Bouton de déconnexion
-    const boutonDeconnexion = document.getElementById("deconnexion-btn");
+    // Gérer la déconnexion
+    const boutonDeconnexion =
+        document.getElementById("deconnexion-btn");
 
-    boutonDeconnexion.addEventListener("click", async () => {
+    if (boutonDeconnexion) {
 
-        const confirmation = confirm("Voulez-vous vraiment vous déconnecter ?");
+        boutonDeconnexion.addEventListener("click", async () => {
 
-        if (!confirmation) return;
+            const confirmation = confirm(
+                "Voulez-vous vraiment vous déconnecter ?"
+            );
 
-        const { error } = await supabaseClient.auth.signOut();
+            if (!confirmation) return;
 
-        if (error) {
-            alert("Erreur lors de la déconnexion : " + error.message);
-            return;
-        }
+            const { error } = await supabaseClient.auth.signOut();
 
-        window.location.href = "connexion.html";
-    });
+            if (error) {
+                alert("Erreur lors de la déconnexion : " + error.message);
+                return;
+            }
 
-    // Bouton de modification du profil
-    const boutonModifier = document.getElementById("modifier-profil-btn");
-
-    boutonModifier.addEventListener("click", () => {
-        alert("La modification du profil sera disponible prochainement.");
-    });
+            window.location.href = "connexion.html";
+        });
+    }
 
     console.log("Profil utilisateur chargé avec succès.");
 
