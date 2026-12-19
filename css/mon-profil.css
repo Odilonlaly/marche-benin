@@ -1,0 +1,322 @@
+
+/* ======================================
+   MARCHÉ BÉNIN - MON PROFIL
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7f4;
+    color: #26352b;
+}
+
+/* EN-TÊTE */
+
+.profil-header {
+    background: #176b3a;
+    color: white;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo strong {
+    color: #ffad32;
+}
+
+.profil-header nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* CONTENU */
+
+.mon-profil-container {
+    width: 92%;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.page-title {
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    color: #176b3a;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    color: #6b756e;
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+.profil-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.profil-section h2 {
+    color: #176b3a;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.profil-section h3 {
+    font-size: 16px;
+    margin: 25px 0 15px;
+    color: #34483a;
+}
+
+/* PHOTO */
+
+.photo-profil-container {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.photo-preview {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e8eee9;
+    border: 3px solid #dce9df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-defaut {
+    font-size: 55px;
+    color: #7a927f;
+}
+
+.photo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.photo-actions p {
+    font-size: 14px;
+    color: #59665d;
+}
+
+.photo-actions small {
+    font-size: 11px;
+    color: #7b867e;
+}
+
+.btn-photo {
+    display: inline-block;
+    width: fit-content;
+    padding: 10px 16px;
+    background: #fff3df;
+    color: #9a5a00;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-photo:hover {
+    background: #ffe6bd;
+}
+
+/* FORMULAIRE */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9e1db;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    color: #26352b;
+}
+
+.form-group input:focus {
+    border-color: #176b3a;
+    box-shadow: 0 0 0 2px rgba(23, 107, 58, 0.08);
+}
+
+.form-group input[readonly] {
+    background: #f0f2f0;
+    color: #788078;
+    cursor: not-allowed;
+}
+
+.form-group small {
+    display: block;
+    color: #7b867e;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* DOMAINE */
+
+.domaine-container {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0ed;
+}
+
+.domaine-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #f0f8f1;
+    padding: 16px;
+    border-radius: 9px;
+    flex-wrap: wrap;
+}
+
+.domaine-icon {
+    font-size: 30px;
+}
+
+.domaine-info div {
+    flex: 1;
+    min-width: 130px;
+}
+
+.domaine-info strong {
+    display: block;
+    color: #176b3a;
+    margin-bottom: 5px;
+}
+
+.domaine-info small {
+    display: block;
+    font-size: 11px;
+    color: #66756a;
+    line-height: 1.5;
+}
+
+.statut-domaine {
+    background: #d9f2df;
+    color: #176b3a;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* MESSAGE */
+
+.profil-message {
+    margin: 18px 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* BOUTON */
+
+#enregistrer-btn {
+    width: 100%;
+    padding: 14px;
+    background: #176b3a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#enregistrer-btn:hover {
+    background: #10552d;
+}
+
+#enregistrer-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .profil-header {
+        padding: 14px 4%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .profil-header nav a {
+        font-size: 12px;
+    }
+
+    .mon-profil-container {
+        width: 94%;
+        margin: 23px auto;
+    }
+
+    .page-title h1 {
+        font-size: 23px;
+    }
+
+    .profil-section {
+        padding: 18px;
+    }
+
+    .photo-profil-container {
+        gap: 15px;
+    }
+
+    .photo-preview {
+        width: 90px;
+        height: 90px;
+    }
+
+    .photo-defaut {
+        font-size: 43px;
+    }
+
+    .domaine-info {
+        align-items: flex-start;
+    }
+}
