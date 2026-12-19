@@ -253,3 +253,22 @@ body {
         font-size: 17px;
     }
 }
+/* BOUTON CHOISIR */
+
+.choisir-btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 30px;
+    background: #F5A623;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.domaine-card:hover .choisir-btn {
+    background: #27834d;
+    transform: scale(1.05);
+}
