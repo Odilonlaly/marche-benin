@@ -3,19 +3,19 @@
    MARCHÉ BÉNIN - PAGE MARCHÉ AGRICOLE
 ===================================== */
 
-.marche-page {
-    min-height: 100vh;
-    background: #f7f9f6;
-    color: #24352b;
-    font-family: Arial, sans-serif;
-}
-
-.marche-page * {
+* {
     box-sizing: border-box;
 }
 
+.marche-page {
+    min-height: 100vh;
+    background: #f4f7f4;
+    color: #26332a;
+    font-family: Arial, sans-serif;
+}
+
 .marche-page .container {
-    width: min(1150px, 92%);
+    width: min(1200px, 92%);
     margin: 0 auto;
 }
 
@@ -23,7 +23,7 @@
 
 .marche-header {
     background: linear-gradient(120deg, #145c35, #25834b);
-    color: #fff;
+    color: white;
     padding: 65px 0;
     text-align: center;
 }
@@ -43,7 +43,7 @@
 /* SECTION PRODUITS */
 
 .marche-produits {
-    padding: 55px 0;
+    padding: 50px 0;
 }
 
 .marche-section-heading {
@@ -62,12 +62,115 @@
     margin: 0;
 }
 
-/* GRILLE DES PRODUITS */
+/* GRILLE */
 
 .produits-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
+    align-items: stretch;
+}
+
+/* CARTE PRODUIT */
+
+.produit-card {
+    background: #ffffff;
+    border: 1px solid #e1e9e3;
+    border-radius: 13px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.produit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+}
+
+/* IMAGE */
+
+.produit-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #eaf0eb;
+}
+
+/* INFORMATIONS */
+
+.produit-infos {
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.produit-categorie {
+    display: inline-block;
+    align-self: flex-start;
+    background: #eaf5ed;
+    color: #176b3a;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.produit-infos h3 {
+    color: #176b3a;
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.produit-description {
+    color: #66736a;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.produit-prix {
+    color: #e87919;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.produit-quantite,
+.produit-localisation {
+    color: #56645a;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+/* BOUTON INTÉRESSÉ */
+
+.btn-interesse {
+    width: 100%;
+    padding: 13px;
+    margin-top: auto;
+    background: #176b3a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-interesse:hover {
+    background: #10532d;
+}
+
+.btn-interesse:active {
+    transform: scale(0.98);
 }
 
 /* CHARGEMENT ET MESSAGES */
@@ -78,19 +181,31 @@
     text-align: center;
     color: #64746a;
     font-size: 15px;
+    line-height: 1.6;
 }
 
-/* RESPONSIVE */
+/* TABLETTES */
 
 @media (max-width: 850px) {
     .produits-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .produit-image {
+        height: 190px;
     }
 }
+
+/* TÉLÉPHONES */
 
 @media (max-width: 550px) {
     .marche-header {
         padding: 45px 0;
+    }
+
+    .marche-header p {
+        font-size: 15px;
     }
 
     .marche-produits {
@@ -98,11 +213,65 @@
     }
 
     .produits-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .produit-image {
+        height: 135px;
+    }
+
+    .produit-infos {
+        padding: 11px;
+    }
+
+    .produit-infos h3 {
+        font-size: 15px;
+    }
+
+    .produit-description {
+        font-size: 12px;
+    }
+
+    .produit-prix {
+        font-size: 16px;
+    }
+
+    .produit-quantite,
+    .produit-localisation {
+        font-size: 11px;
+    }
+
+    .btn-interesse {
+        padding: 10px 6px;
+        font-size: 12px;
     }
 
     .marche-section-heading h2 {
         font-size: 23px;
+    }
+}
+
+/* TRÈS PETITS ÉCRANS */
+
+@media (max-width: 360px) {
+    .produits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .produit-image {
+        height: 190px;
+    }
+
+    .produit-infos h3 {
+        font-size: 18px;
+    }
+
+    .produit-prix {
+        font-size: 19px;
+    }
+
+    .btn-interesse {
+        font-size: 14px;
     }
 }
