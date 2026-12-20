@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Messagerie privée de Marché Bénin.">
+    <title>Messagerie | Marché Bénin</title>
+
+    <link rel="stylesheet" href="../css/messagerie.css">
+</head>
+
+<body>
+
+    <header class="messagerie-header">
+        <a href="../index.html" class="logo">
+            <span>Marché</span> Bénin
+        </a>
+
+        <div class="header-actions">
+            <a href="profil.html">Mon profil</a>
+            <button id="retour-dashboard">Mon espace</button>
+        </div>
+    </header>
+
+    <main class="messagerie-container">
+
+        <aside class="conversations-panel">
+
+            <div class="conversations-header">
+                <h2>Messages</h2>
+                <p>Vos conversations privées</p>
+            </div>
+
+            <div class="recherche-conversation">
+                <input
+                    type="search"
+                    id="recherche-conversation"
+                    placeholder="Rechercher une conversation..."
+                >
+            </div>
+
+            <div id="liste-conversations">
+                <p class="chargement">Chargement des conversations...</p>
+            </div>
+
+        </aside>
+
+        <section class="chat-panel">
+
+            <div id="chat-vide" class="chat-vide">
+                <h2>Bienvenue dans votre messagerie</h2>
+                <p>Sélectionnez une conversation pour échanger.</p>
+            </div>
+
+            <div id="zone-chat" class="zone-chat" hidden>
+
+                <div class="chat-header">
+                    <div>
+                        <h3 id="nom-destinataire">Destinataire</h3>
+                        <p id="statut-destinataire">Marché Bénin</p>
+                    </div>
+                </div>
+
+                <div id="liste-messages" class="liste-messages">
+                </div>
+
+                <form id="form-message" class="form-message">
+
+                    <textarea
+                        id="contenu-message"
+                        placeholder="Écrivez votre message..."
+                        rows="1"
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="envoyer-message">
+                        Envoyer
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/messagerie.js"></script>
+
+</body>
+</html>
