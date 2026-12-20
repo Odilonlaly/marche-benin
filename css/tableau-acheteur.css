@@ -1,26 +1,43 @@
 
+/* =====================================
+   MARCHÉ BÉNIN - TABLEAU ACHETEUR
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --vert: #176b3a;
+    --vert-fonce: #10532d;
+    --vert-clair: #eaf5ed;
+    --orange: #f28c28;
+    --blanc: #ffffff;
+    --fond: #f4f7f4;
+    --texte: #26332a;
+    --gris: #66736a;
+    --bordure: #e0e8e0;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f4f7f4;
-    color: #26332a;
+    background: var(--fond);
+    color: var(--texte);
 }
 
 /* EN-TÊTE */
 
 .dashboard-header {
-    background: #176b3a;
+    background: var(--vert);
     color: white;
     padding: 18px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 .logo {
@@ -32,7 +49,7 @@ body {
 }
 
 .logo strong {
-    color: #f28c28;
+    color: var(--orange);
 }
 
 .dashboard-nav {
@@ -45,6 +62,11 @@ body {
     color: white;
     text-decoration: none;
     font-weight: 600;
+    transition: 0.2s;
+}
+
+.dashboard-nav a:hover {
+    color: #ffd39e;
 }
 
 .utilisateur-connecte {
@@ -72,16 +94,21 @@ body {
 }
 
 .dashboard-header button {
-    background: #f28c28;
+    background: var(--orange);
     color: white;
     border: none;
     padding: 10px 16px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
+    transition: 0.2s;
 }
 
-/* CONTENU */
+.dashboard-header button:hover {
+    background: #dc7415;
+}
+
+/* CONTENU PRINCIPAL */
 
 .dashboard-container {
     width: 90%;
@@ -93,23 +120,30 @@ body {
 .dashboard-section {
     background: white;
     padding: 25px;
-    border-radius: 10px;
+    border-radius: 12px;
     margin-bottom: 25px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.welcome-section {
+    border-left: 5px solid var(--orange);
 }
 
 .welcome-section h1 {
-    color: #176b3a;
+    color: var(--vert);
     margin-bottom: 10px;
+    font-size: 27px;
 }
 
 .welcome-section p {
-    line-height: 1.6;
+    line-height: 1.7;
+    color: var(--gris);
 }
 
 #nom-acheteur {
     margin-top: 10px;
     font-weight: bold;
+    color: var(--vert);
 }
 
 /* STATISTIQUES */
@@ -123,19 +157,25 @@ body {
 
 .stat-card {
     background: white;
-    padding: 22px;
-    border-radius: 10px;
+    padding: 23px;
+    border-radius: 12px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    border-bottom: 4px solid var(--vert);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
 }
 
 .stat-card h3 {
-    color: #66736a;
+    color: var(--gris);
     font-size: 15px;
 }
 
 .stat-card p {
-    color: #176b3a;
+    color: var(--vert);
     font-size: 28px;
     font-weight: bold;
     margin-top: 12px;
@@ -144,10 +184,11 @@ body {
 /* TITRES DES SECTIONS */
 
 .dashboard-section h2 {
-    color: #176b3a;
+    color: var(--vert);
     margin-bottom: 20px;
     border-bottom: 1px solid #e5eee7;
     padding-bottom: 12px;
+    font-size: 21px;
 }
 
 /* FORMULAIRE DE RECHERCHE */
@@ -156,6 +197,7 @@ body {
     display: block;
     font-weight: bold;
     margin: 15px 0 7px;
+    color: var(--texte);
 }
 
 #form-recherche input,
@@ -163,10 +205,17 @@ body {
     width: 100%;
     padding: 12px;
     border: 1px solid #ccd8ce;
-    border-radius: 6px;
+    border-radius: 7px;
     font-size: 15px;
     background: white;
-    color: #26332a;
+    color: var(--texte);
+    outline: none;
+}
+
+#form-recherche input:focus,
+#form-recherche select:focus {
+    border-color: var(--vert);
+    box-shadow: 0 0 0 3px rgba(23,107,58,0.08);
 }
 
 #form-recherche button {
@@ -178,25 +227,36 @@ body {
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 #rechercher-btn {
-    background: #176b3a;
+    background: var(--vert);
     color: white;
+}
+
+#rechercher-btn:hover {
+    background: var(--vert-fonce);
 }
 
 #reinitialiser-btn {
     background: #e9eee9;
-    color: #26332a;
+    color: var(--texte);
 }
 
 /* PRODUITS */
 
 .produit-card {
-    border: 1px solid #e0e8e0;
-    border-radius: 9px;
+    background: white;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
     padding: 18px;
     margin-bottom: 15px;
+    transition: 0.2s;
+}
+
+.produit-card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
 }
 
 .produit-card img {
@@ -208,13 +268,43 @@ body {
 }
 
 .produit-card h3 {
-    color: #176b3a;
+    color: var(--vert);
     margin-bottom: 10px;
 }
 
 .produit-card p {
     line-height: 1.6;
     margin-bottom: 6px;
+}
+
+/* MESSAGERIE */
+
+.messagerie-acces {
+    background: var(--vert-clair);
+    border: 1px solid #d5e9da;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.messagerie-acces p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: var(--texte);
+}
+
+.btn-messagerie {
+    display: inline-block;
+    background: var(--vert);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-messagerie:hover {
+    background: var(--vert-fonce);
 }
 
 /* RESPONSIVE */
@@ -226,10 +316,22 @@ body {
         gap: 12px;
     }
 
+    .logo {
+        font-size: 19px;
+    }
+
     .dashboard-nav {
         gap: 10px;
         flex-wrap: wrap;
         justify-content: flex-end;
+    }
+
+    .dashboard-nav a {
+        font-size: 12px;
+    }
+
+    .utilisateur-connecte {
+        gap: 6px;
     }
 
     #photo-utilisateur {
@@ -269,5 +371,28 @@ body {
     #form-recherche button {
         width: 100%;
         margin-right: 0;
+    }
+
+    .messagerie-acces {
+        padding: 16px;
+    }
+
+    .btn-messagerie {
+        display: block;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .dashboard-nav {
+        gap: 7px;
+    }
+
+    .dashboard-nav a {
+        font-size: 11px;
+    }
+
+    #nom-utilisateur {
+        max-width: 65px;
     }
 }
