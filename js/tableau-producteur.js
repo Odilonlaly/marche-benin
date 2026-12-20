@@ -1,19 +1,37 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
+
+    const client = supabaseClient;
+
+    if (!client) {
+        alert("Erreur de connexion à Supabase.");
+        return;
+    }
+
     const form = document.getElementById("form-produit");
     const message = document.getElementById("publication-message");
     const bouton = document.getElementById("publier-btn");
     const listeProduits = document.getElementById("liste-produits");
 
+    const nombreProduits = document.getElementById("nombre-produits");
+    const produitsDisponibles = document.getElementById("produits-disponibles");
+
+    const nombreConversations = document.getElementById("nombre-conversations");
+    const badgeMessages = document.getElementById("messages-non-lus");
+    const notificationConversations = document.getElementById("notification-conversations");
+
     let utilisateur = null;
     let profilVendeur = null;
+    let canalMessages = null;
 
     function afficherMessage(texte, succes = false) {
+        if (!message) return;
+
         message.textContent = texte;
         message.style.color = succes ? "#176b3a" : "#c62828";
     }
 
-    // Image de remplacement si aucune photo n'est disponible
+    // IMAGE DE REMPLACEMENT
     const avatarDefaut =
         "data:image/svg+xml;charset=UTF-8," +
         encodeURIComponent(`
@@ -25,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             </svg>
         `);
 
-    // Afficher le nom et la photo dans l'en-tête
+    // AFFICHER LE NOM ET LA PHOTO
     function afficherEnteteUtilisateur(profil) {
         const nomElement = document.getElementById("nom-utilisateur");
         const photoElement = document.getElementById("photo-utilisateur");
@@ -53,9 +71,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    // 1. Vérifier la connexion
-    const { data: { user }, error: authError } =
-        await supabaseClient.auth.getUser();
+    // VÉRIFIER LA CONNEXION
+    const {
+        data: { user },
+        error: authError
+    } = await client.auth.getUser();
 
     if (authError || !user) {
         window.location.href = "connexion.html";
@@ -64,62 +84,77 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     utilisateur = user;
 
-    // 2. Charger le profil utilisateur
-    const { data: profil, error: profilError } = await supabaseClient
+    // CHARGER LE PROFIL
+    const { data: profil, error: profilError } = await client
         .from("profiles")
         .select("full_name, avatar_url, account_status")
         .eq("id", user.id)
         .single();
 
     if (profilError || !profil) {
-        document.getElementById("nom-producteur").textContent =
-            "Impossible de charger votre profil.";
+        const nomProducteur = document.getElementById("nom-producteur");
+
+        if (nomProducteur) {
+            nomProducteur.textContent = "Impossible de charger votre profil.";
+        }
+
+        console.error(profilError);
         return;
     }
 
-    // Afficher immédiatement le nom et la photo
     afficherEnteteUtilisateur(profil);
 
-    // Vérifier si le compte est suspendu
+    // VÉRIFIER SI LE COMPTE EST SUSPENDU
     if (profil.account_status === "suspended") {
-        document.getElementById("nom-producteur").textContent =
-            "Votre compte est temporairement suspendu.";
+        const nomProducteur = document.getElementById("nom-producteur");
 
-        form.querySelectorAll("input, select, textarea, button")
-            .forEach(element => element.disabled = true);
+        if (nomProducteur) {
+            nomProducteur.textContent =
+                "Votre compte est temporairement suspendu.";
+        }
+
+        if (form) {
+            form.querySelectorAll("input, select, textarea, button")
+                .forEach(element => element.disabled = true);
+        }
 
         return;
     }
 
-    // 3. Vérifier la validation du producteur
-    const { data: demande, error: demandeError } =
-        await supabaseClient
-            .from("verification_requests")
-            .select("domain, status, departement, commune, village")
-            .eq("user_id", user.id)
-            .maybeSingle();
+    // VÉRIFIER LA VALIDATION DU PRODUCTEUR
+    const { data: demande, error: demandeError } = await client
+        .from("verification_requests")
+        .select("domain, status, departement, commune, village")
+        .eq("user_id", user.id)
+        .maybeSingle();
 
     if (demandeError || !demande ||
         demande.domain !== "producteur" ||
         demande.status !== "verified") {
 
-        document.getElementById("nom-producteur").textContent =
-            "Votre profil producteur n'est pas validé.";
+        const nomProducteur = document.getElementById("nom-producteur");
 
-        form.querySelectorAll("input, select, textarea, button")
-            .forEach(element => element.disabled = true);
+        if (nomProducteur) {
+            nomProducteur.textContent =
+                "Votre profil producteur n'est pas validé.";
+        }
+
+        if (form) {
+            form.querySelectorAll("input, select, textarea, button")
+                .forEach(element => element.disabled = true);
+        }
 
         return;
     }
 
-    // 4. Charger ou créer le profil vendeur
+    // PRÉPARER LE PROFIL VENDEUR
     async function preparerProfilVendeur() {
-        const { data: vendeur, error: vendeurError } =
-            await supabaseClient
-                .from("seller_profiles")
-                .select("*")
-                .eq("id", user.id)
-                .maybeSingle();
+
+        const { data: vendeur, error: vendeurError } = await client
+            .from("seller_profiles")
+            .select("*")
+            .eq("id", user.id)
+            .maybeSingle();
 
         if (vendeurError) throw vendeurError;
 
@@ -127,7 +162,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             profilVendeur = vendeur;
 
             if (vendeur.verification_status !== "verified") {
-                const { data, error } = await supabaseClient
+                const { data, error } = await client
                     .from("seller_profiles")
                     .update({
                         seller_type: "producteur",
@@ -148,7 +183,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        const { data, error } = await supabaseClient
+        const { data, error } = await client
             .from("seller_profiles")
             .insert({
                 id: user.id,
@@ -175,17 +210,23 @@ document.addEventListener("DOMContentLoaded", async () => {
             "Impossible de préparer votre profil vendeur : " + error.message
         );
 
-        form.querySelectorAll("input, select, textarea, button")
-            .forEach(element => element.disabled = true);
+        if (form) {
+            form.querySelectorAll("input, select, textarea, button")
+                .forEach(element => element.disabled = true);
+        }
 
         return;
     }
 
-    // 5. Afficher les produits du producteur
+    // CHARGER LES PRODUITS DU PRODUCTEUR
     async function chargerProduits() {
-        listeProduits.innerHTML = "<p>Chargement de vos produits...</p>";
 
-        const { data: produits, error } = await supabaseClient
+        if (listeProduits) {
+            listeProduits.innerHTML =
+                "<p>Chargement de vos produits...</p>";
+        }
+
+        const { data: produits, error } = await client
             .from("listings")
             .select("*")
             .eq("seller_id", user.id)
@@ -194,19 +235,26 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (error) {
             console.error("Erreur chargement produits :", error);
 
-            listeProduits.textContent =
-                "Impossible de charger vos produits.";
+            if (listeProduits) {
+                listeProduits.textContent =
+                    "Impossible de charger vos produits.";
+            }
 
             return;
         }
 
         const annonces = produits || [];
 
-        document.getElementById("nombre-produits").textContent =
-            annonces.length;
+        if (nombreProduits) {
+            nombreProduits.textContent = annonces.length;
+        }
 
-        document.getElementById("produits-disponibles").textContent =
-            annonces.filter(p => p.status === "approved").length;
+        if (produitsDisponibles) {
+            produitsDisponibles.textContent =
+                annonces.filter(p => p.status === "approved").length;
+        }
+
+        if (!listeProduits) return;
 
         if (annonces.length === 0) {
             listeProduits.innerHTML =
@@ -217,6 +265,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         listeProduits.innerHTML = "";
 
         annonces.forEach(produit => {
+
             const carte = document.createElement("article");
             carte.className = "produit-card";
 
@@ -262,13 +311,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             supprimer.textContent = "Supprimer cette annonce";
 
             supprimer.addEventListener("click", async () => {
+
                 if (!confirm("Voulez-vous vraiment supprimer ce produit ?")) {
                     return;
                 }
 
                 supprimer.disabled = true;
 
-                const { error: suppressionError } = await supabaseClient
+                const { error: suppressionError } = await client
                     .from("listings")
                     .delete()
                     .eq("id", produit.id)
@@ -288,154 +338,273 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    // 6. Publier un nouveau produit
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
+    // PUBLICATION D'UN PRODUIT
+    if (form) {
+        form.addEventListener("submit", async (event) => {
 
-        afficherMessage("");
+            event.preventDefault();
+            afficherMessage("");
 
-        const titre = document.getElementById("titre").value.trim();
-        const categorie = document.getElementById("categorie").value;
-        const description =
-            document.getElementById("description").value.trim();
+            const titre = document.getElementById("titre").value.trim();
+            const categorie = document.getElementById("categorie").value;
+            const description =
+                document.getElementById("description").value.trim();
 
-        const quantite = Number(
-            document.getElementById("quantite").value
-        );
-
-        const unite = document.getElementById("unite").value;
-        const prix = Number(document.getElementById("prix").value);
-
-        const departement =
-            document.getElementById("departement-produit").value;
-
-        const commune =
-            document.getElementById("commune-produit").value.trim();
-
-        const village =
-            document.getElementById("village-produit").value.trim();
-
-        const fichier =
-            document.getElementById("image-produit").files[0];
-
-        if (!titre || !categorie || !description || !unite ||
-            !departement || !commune || quantite <= 0 || prix <= 0) {
-
-            afficherMessage(
-                "Veuillez vérifier tous les champs obligatoires."
+            const quantite = Number(
+                document.getElementById("quantite").value
             );
 
-            return;
-        }
+            const unite = document.getElementById("unite").value;
+            const prix = Number(document.getElementById("prix").value);
 
-        const formatsAutorises = [
-            "image/jpeg",
-            "image/png",
-            "image/webp"
-        ];
+            const departement =
+                document.getElementById("departement-produit").value;
 
-        if (fichier && !formatsAutorises.includes(fichier.type)) {
-            afficherMessage("Format d'image non accepté.");
-            return;
-        }
+            const commune =
+                document.getElementById("commune-produit").value.trim();
 
-        if (fichier && fichier.size > 5 * 1024 * 1024) {
-            afficherMessage("La photo dépasse la limite de 5 Mo.");
-            return;
-        }
+            const village =
+                document.getElementById("village-produit").value.trim();
 
-        bouton.disabled = true;
-        bouton.textContent = "Publication en cours...";
+            const fichier =
+                document.getElementById("image-produit").files[0];
 
-        let cheminImage = null;
-        let urlImage = null;
+            if (!titre || !categorie || !description || !unite ||
+                !departement || !commune || quantite <= 0 || prix <= 0) {
 
-        try {
-            // Envoyer la photo si elle existe
-            if (fichier) {
-                const extensions = {
-                    "image/jpeg": "jpg",
-                    "image/png": "png",
-                    "image/webp": "webp"
-                };
+                afficherMessage(
+                    "Veuillez vérifier tous les champs obligatoires."
+                );
 
-                const nomFichier =
-                    `${Date.now()}-${Math.random().toString(36).slice(2)}.${extensions[fichier.type]}`;
+                return;
+            }
 
-                cheminImage = `${user.id}/${nomFichier}`;
+            const formatsAutorises = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
 
-                const { error: uploadError } = await supabaseClient.storage
-                    .from("listing-images")
-                    .upload(cheminImage, fichier, {
-                        cacheControl: "3600",
-                        upsert: false,
-                        contentType: fichier.type
+            if (fichier && !formatsAutorises.includes(fichier.type)) {
+                afficherMessage("Format d'image non accepté.");
+                return;
+            }
+
+            if (fichier && fichier.size > 5 * 1024 * 1024) {
+                afficherMessage("La photo dépasse la limite de 5 Mo.");
+                return;
+            }
+
+            bouton.disabled = true;
+            bouton.textContent = "Publication en cours...";
+
+            let cheminImage = null;
+
+            try {
+
+                let urlImage = null;
+
+                if (fichier) {
+
+                    const extensions = {
+                        "image/jpeg": "jpg",
+                        "image/png": "png",
+                        "image/webp": "webp"
+                    };
+
+                    const nomFichier =
+                        `${Date.now()}-${Math.random().toString(36).slice(2)}.${extensions[fichier.type]}`;
+
+                    cheminImage = `${user.id}/${nomFichier}`;
+
+                    const { error: uploadError } = await client.storage
+                        .from("listing-images")
+                        .upload(cheminImage, fichier, {
+                            cacheControl: "3600",
+                            upsert: false,
+                            contentType: fichier.type
+                        });
+
+                    if (uploadError) throw uploadError;
+
+                    const { data: imageData } = client.storage
+                        .from("listing-images")
+                        .getPublicUrl(cheminImage);
+
+                    urlImage = imageData.publicUrl;
+                }
+
+                const { error: insertionError } = await client
+                    .from("listings")
+                    .insert({
+                        seller_id: profilVendeur.id,
+                        title: titre,
+                        description: description,
+                        category: categorie,
+                        quantity: quantite,
+                        unit: unite,
+                        price: prix,
+                        currency: "FCFA",
+                        departement: departement,
+                        commune: commune,
+                        village: village || null,
+                        image_url: urlImage,
+                        status: "approved"
                     });
 
-                if (uploadError) throw uploadError;
+                if (insertionError) throw insertionError;
 
-                const { data: imageData } = supabaseClient.storage
-                    .from("listing-images")
-                    .getPublicUrl(cheminImage);
+                afficherMessage(
+                    "Félicitations ! Votre produit est publié et visible sur le marché.",
+                    true
+                );
 
-                urlImage = imageData.publicUrl;
+                form.reset();
+
+                await chargerProduits();
+
+            } catch (error) {
+
+                console.error("Erreur de publication :", error);
+
+                if (cheminImage) {
+                    await client.storage
+                        .from("listing-images")
+                        .remove([cheminImage]);
+                }
+
+                afficherMessage(
+                    error.message ||
+                    "Une erreur est survenue pendant la publication."
+                );
+
+            } finally {
+
+                bouton.disabled = false;
+                bouton.textContent = "Publier mon produit";
+            }
+        });
+    }
+
+    // CHARGER LES CONVERSATIONS ET LES MESSAGES NON LUS
+    async function chargerStatistiquesConversations() {
+
+        const { data: participants, error: erreurParticipants } = await client
+            .from("conversation_participants")
+            .select("conversation_id")
+            .eq("user_id", user.id);
+
+        if (erreurParticipants) {
+            console.error("Erreur conversations :", erreurParticipants);
+
+            if (nombreConversations) {
+                nombreConversations.textContent = "—";
             }
 
-            // Enregistrer le produit
-            const { error: insertionError } = await supabaseClient
-                .from("listings")
-                .insert({
-                    seller_id: profilVendeur.id,
-                    title: titre,
-                    description: description,
-                    category: categorie,
-                    quantity: quantite,
-                    unit: unite,
-                    price: prix,
-                    currency: "FCFA",
-                    departement: departement,
-                    commune: commune,
-                    village: village || null,
-                    image_url: urlImage,
-                    status: "approved"
-                });
-
-            if (insertionError) throw insertionError;
-
-            afficherMessage(
-                "Félicitations ! Votre produit est publié et visible sur le marché.",
-                true
-            );
-
-            form.reset();
-
-            await chargerProduits();
-
-        } catch (error) {
-            console.error("Erreur de publication :", error);
-
-            if (cheminImage) {
-                await supabaseClient.storage
-                    .from("listing-images")
-                    .remove([cheminImage]);
+            if (notificationConversations) {
+                notificationConversations.textContent =
+                    "Impossible de charger les conversations";
             }
 
-            afficherMessage(
-                error.message ||
-                "Une erreur est survenue pendant la publication."
-            );
-
-        } finally {
-            bouton.disabled = false;
-            bouton.textContent = "Publier mon produit";
+            return;
         }
-    });
 
-    // 7. Déconnexion
-    document.getElementById("deconnexion-btn")
-        .addEventListener("click", async () => {
+        const identifiants = [
+            ...new Set((participants || []).map(item => item.conversation_id))
+        ];
 
-            const { error } = await supabaseClient.auth.signOut();
+        if (nombreConversations) {
+            nombreConversations.textContent = identifiants.length;
+        }
+
+        if (identifiants.length === 0) {
+
+            if (badgeMessages) {
+                badgeMessages.textContent = "0";
+                badgeMessages.hidden = true;
+            }
+
+            if (notificationConversations) {
+                notificationConversations.textContent =
+                    "Aucune nouvelle notification";
+            }
+
+            return;
+        }
+
+        const { data: messages, error: erreurMessages } = await client
+            .from("messages")
+            .select("sender_id, is_read")
+            .in("conversation_id", identifiants)
+            .eq("is_read", false);
+
+        if (erreurMessages) {
+            console.error("Erreur messages non lus :", erreurMessages);
+
+            if (notificationConversations) {
+                notificationConversations.textContent =
+                    "Notifications indisponibles";
+            }
+
+            return;
+        }
+
+        const messagesNonLus = (messages || []).filter(
+            item => item.sender_id !== user.id
+        ).length;
+
+        if (badgeMessages) {
+            badgeMessages.textContent = messagesNonLus;
+            badgeMessages.hidden = messagesNonLus === 0;
+        }
+
+        if (notificationConversations) {
+
+            if (messagesNonLus === 0) {
+                notificationConversations.textContent =
+                    "Aucune nouvelle notification";
+            } else {
+                notificationConversations.textContent =
+                    messagesNonLus + (
+                        messagesNonLus > 1
+                            ? " nouveaux messages à lire"
+                            : " nouveau message à lire"
+                    );
+            }
+        }
+    }
+
+    // ACTUALISATION AUTOMATIQUE DES NOTIFICATIONS
+    function activerNotificationsMessages() {
+
+        canalMessages = client
+            .channel("notifications-producteur-" + user.id)
+            .on(
+                "postgres_changes",
+                {
+                    event: "*",
+                    schema: "public",
+                    table: "messages"
+                },
+                () => {
+                    chargerStatistiquesConversations();
+                }
+            )
+            .subscribe();
+    }
+
+    // DÉCONNEXION
+    const boutonDeconnexion =
+        document.getElementById("deconnexion-btn");
+
+    if (boutonDeconnexion) {
+        boutonDeconnexion.addEventListener("click", async () => {
+
+            if (canalMessages) {
+                await client.removeChannel(canalMessages);
+            }
+
+            const { error } = await client.auth.signOut();
 
             if (!error) {
                 window.location.href = "connexion.html";
@@ -443,10 +612,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 alert("Impossible de se déconnecter : " + error.message);
             }
         });
+    }
 
-    // 8. Messagerie
-    document.getElementById("nombre-conversations").textContent = "—";
-
-    // 9. Charger les annonces existantes
+    // LANCEMENT
     await chargerProduits();
+    await chargerStatistiquesConversations();
+    activerNotificationsMessages();
+
 });
