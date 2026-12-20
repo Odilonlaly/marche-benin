@@ -8,10 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    // =====================================
-    // IDENTIFIER LA PAGE ET LE DOMAINE
-    // =====================================
-
+    // IDENTIFIER LE FORMULAIRE
     const formulaires = {
         "form-producteur": "producteur",
         "form-verification-acheteur": "acheteur",
@@ -38,10 +35,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         domaine === "producteur" ? "soumettre-btn" : "valider-verification"
     );
 
-    // =====================================
     // UTILITAIRES
-    // =====================================
-
     function afficherMessage(texte, type = "erreur") {
         if (!message) {
             alert(texte);
@@ -54,7 +48,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function valeur(id) {
-        return document.getElementById(id)?.value.trim() || "";
+        return document.getElementById(id)?.value?.trim() || "";
     }
 
     function fichier(id) {
@@ -62,7 +56,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function validerFichier(file) {
-        if (!file) return "Veuillez sélectionner le document demandé.";
+        if (!file) {
+            return "Veuillez sélectionner le document demandé.";
+        }
 
         const formats = [
             "image/jpeg",
@@ -81,10 +77,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return null;
     }
 
-    // =====================================
     // VÉRIFIER LA CONNEXION
-    // =====================================
-
     const { data: { user }, error: erreurConnexion } =
         await client.auth.getUser();
 
@@ -93,37 +86,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    // =====================================
-    // PRÉPARER LES CHAMPS
-    // =====================================
-
-    let cip;
-    let departement;
-    let commune;
-    let arrondissement;
-    let village;
-    let documentCip;
-
-    if (domaine === "producteur") {
-        cip = valeur("cip");
-        departement = valeur("departement");
-        commune = valeur("commune");
-        arrondissement = valeur("arrondissement");
-        village = valeur("village");
-        documentCip = fichier("document-cip");
-    } else {
-        cip = valeur("cip-number");
-        departement = valeur("departement");
-        commune = valeur("commune");
-        arrondissement = valeur("arrondissement");
-        village = valeur("village");
-        documentCip = fichier("cip-document");
-    }
-
-    // =====================================
-    // ENVOYER UN DOCUMENT DANS SUPABASE
-    // =====================================
-
+    // ENVOYER UN DOCUMENT
     async function envoyerDocument(file, nomDocument) {
 
         const extension = file.name.split(".").pop().toLowerCase();
@@ -138,17 +101,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                 upsert: false
             });
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         return chemin;
     }
 
-    // =====================================
-    // SOUMISSION DU FORMULAIRE
-    // =====================================
-
+    // SOUMISSION
     formulaire.addEventListener("submit", async evenement => {
 
         evenement.preventDefault();
@@ -160,8 +118,37 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         try {
 
-            // Vérifier les informations obligatoires
+            // IMPORTANT : RÉCUPÉRER LES VALEURS AU MOMENT
+            // DE LA SOUMISSION, APRÈS REMPLISSAGE DU FORMULAIRE.
 
+            let cip;
+            let departement;
+            let commune;
+            let arrondissement;
+            let village;
+            let documentCip;
+
+            if (domaine === "producteur") {
+
+                cip = valeur("cip");
+                departement = valeur("departement");
+                commune = valeur("commune");
+                arrondissement = valeur("arrondissement");
+                village = valeur("village");
+                documentCip = fichier("document-cip");
+
+            } else {
+
+                cip = valeur("cip-number");
+                departement = valeur("departement");
+                commune = valeur("commune");
+                arrondissement = valeur("arrondissement");
+                village = valeur("village");
+                documentCip = fichier("cip-document");
+
+            }
+
+            // VÉRIFIER LES INFORMATIONS OBLIGATOIRES
             if (
                 !cip ||
                 !departement ||
@@ -169,7 +156,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                 !arrondissement ||
                 !village
             ) {
-                throw new Error("Veuillez remplir toutes les informations obligatoires.");
+                throw new Error(
+                    "Veuillez remplir toutes les informations obligatoires."
+                );
             }
 
             const erreurCip = validerFichier(documentCip);
@@ -178,22 +167,23 @@ document.addEventListener("DOMContentLoaded", async () => {
                 throw new Error(erreurCip);
             }
 
-            // Champs propres au commerçant
-
+            // INFORMATIONS COMMERCANT
             let nomCommerce = "";
             let descriptionCommerce = "";
 
             if (domaine === "commercant") {
+
                 nomCommerce = valeur("nom-commerce");
                 descriptionCommerce = valeur("description-commerce");
 
                 if (!nomCommerce) {
-                    throw new Error("Veuillez renseigner le nom de votre commerce.");
+                    throw new Error(
+                        "Veuillez renseigner le nom de votre commerce."
+                    );
                 }
             }
 
-            // Champs propres au conducteur
-
+            // INFORMATIONS CONDUCTEUR
             let typeVehicule = "";
             let immatriculation = "";
             let numeroPermis = "";
@@ -214,18 +204,21 @@ document.addEventListener("DOMContentLoaded", async () => {
                     !numeroPermis ||
                     !categoriePermis
                 ) {
-                    throw new Error("Veuillez compléter les informations du véhicule et du permis.");
+                    throw new Error(
+                        "Veuillez compléter les informations du véhicule et du permis."
+                    );
                 }
 
                 const erreurPermis = validerFichier(documentPermis);
 
                 if (erreurPermis) {
-                    throw new Error("Document du permis : " + erreurPermis);
+                    throw new Error(
+                        "Document du permis : " + erreurPermis
+                    );
                 }
             }
 
-            // Vérifier si une demande existe déjà
-
+            // RECHERCHER UNE DEMANDE EXISTANTE
             const { data: demandeExistante, error: erreurRecherche } =
                 await client
                     .from("verification_requests")
@@ -233,9 +226,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     .eq("user_id", user.id)
                     .maybeSingle();
 
-            if (erreurRecherche) {
-                throw erreurRecherche;
-            }
+            if (erreurRecherche) throw erreurRecherche;
 
             if (
                 demandeExistante &&
@@ -246,8 +237,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 );
             }
 
-            // Envoyer les documents
-
+            // ENVOYER LES DOCUMENTS
             const cheminCip = await envoyerDocument(
                 documentCip,
                 "cip"
@@ -262,14 +252,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                 );
             }
 
-            // Définir le statut
-
+            // DÉFINIR LE STATUT
             let statut = (
                 domaine === "producteur" ||
                 domaine === "acheteur"
             ) ? "verified" : "pending";
-
-            // Ne pas annuler une validation administrative déjà accordée
 
             if (
                 demandeExistante &&
@@ -278,8 +265,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 statut = "verified";
             }
 
-            // Préparer les données Supabase
-
+            // PRÉPARER LES DONNÉES
             const donnees = {
                 user_id: user.id,
                 domain: domaine,
@@ -297,8 +283,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 status: statut
             };
 
-            // Enregistrer ou actualiser la demande
-
+            // ENREGISTRER LA DEMANDE
             let resultat;
 
             if (demandeExistante) {
@@ -317,16 +302,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                     .insert(donnees)
                     .select()
                     .single();
+
             }
 
-            if (resultat.error) {
-                throw resultat.error;
-            }
+            if (resultat.error) throw resultat.error;
 
-            // =====================================
-            // PROFIL PRODUCTEUR OU COMMERÇANT
-            // =====================================
-
+            // PROFIL PRODUCTEUR OU COMMERCANT
             if (
                 domaine === "producteur" ||
                 domaine === "commercant"
@@ -350,15 +331,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                         onConflict: "id"
                     });
 
-                if (erreurVendeur) {
-                    throw erreurVendeur;
-                }
+                if (erreurVendeur) throw erreurVendeur;
             }
 
-            // =====================================
             // CONFIRMATION
-            // =====================================
-
             if (statut === "verified") {
 
                 afficherMessage(
@@ -371,7 +347,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 }
 
                 const destinations = {
-                    producteur: "tableau-producteur.html",
+                    commercant: "tableau-commercant.html",
                     acheteur: "tableau-acheteur.html"
                 };
 
@@ -403,9 +379,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 bouton.disabled = false;
                 bouton.textContent = "Réessayer";
             }
-
         }
-
     });
-
 });
