@@ -1,0 +1,265 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #26332c;
+}
+
+/* EN-TÊTE */
+.dashboard-header {
+    background: #ffffff;
+    min-height: 75px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    color: #16834a;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.dashboard-nav a {
+    color: #16834a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.utilisateur-connecte {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#photo-utilisateur {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#nom-utilisateur {
+    font-weight: bold;
+}
+
+#deconnexion-btn {
+    background: #e85b36;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* CONTENU PRINCIPAL */
+.dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.bienvenue {
+    margin-bottom: 25px;
+}
+
+.bienvenue h1 {
+    color: #16834a;
+    margin-bottom: 8px;
+}
+
+.bienvenue p {
+    color: #64736a;
+    line-height: 1.6;
+}
+
+/* STATISTIQUES */
+.statistiques {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card h3 {
+    color: #64736a;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: #16834a;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+.dashboard-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-section h2 {
+    color: #16834a;
+    margin-bottom: 20px;
+}
+
+/* FORMULAIRE */
+#form-disponibilite {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5ded8;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #16834a;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-full {
+    grid-column: 1 / -1;
+}
+
+#publier-disponibilite-btn {
+    grid-column: 1 / -1;
+    background: #16834a;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#publier-disponibilite-btn:hover {
+    background: #106b3b;
+}
+
+#publier-disponibilite-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message-disponibilite {
+    margin-top: 14px;
+}
+
+/* LISTES */
+#liste-disponibilites,
+#liste-trajets,
+#liste-conversations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.disponibilite-card,
+.trajet-card {
+    border: 1px solid #e1e9e3;
+    border-radius: 9px;
+    padding: 17px;
+    background: #fff;
+}
+
+.disponibilite-card h3,
+.trajet-card h3 {
+    color: #16834a;
+    margin-bottom: 10px;
+}
+
+.disponibilite-card p,
+.trajet-card p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.disponibilite-card button,
+.trajet-card button {
+    margin-top: 10px;
+    padding: 9px 13px;
+    background: #e85b36;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .dashboard-header {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-container {
+        width: 94%;
+    }
+
+    .statistiques {
+        grid-template-columns: 1fr;
+    }
+
+    #form-disponibilite {
+        grid-template-columns: 1fr;
+    }
+
+    .form-full,
+    #publier-disponibilite-btn {
+        grid-column: auto;
+    }
+
+    .dashboard-section {
+        padding: 17px;
+    }
+
+    .utilisateur-connecte {
+        flex-wrap: wrap;
+    }
+}
