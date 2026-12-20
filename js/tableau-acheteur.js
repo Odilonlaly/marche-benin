@@ -1,6 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
-    // Vérification de la connexion Supabase
+
+    // VÉRIFICATION DE SUPABASE
     if (typeof supabaseClient === "undefined") {
         console.error("Supabase n'est pas initialisé.");
         alert("Erreur de connexion. Rechargez la page.");
@@ -9,6 +10,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const client = supabaseClient;
 
+    // ÉLÉMENTS HTML
     const photoUtilisateur = document.getElementById("photo-utilisateur");
     const nomUtilisateur = document.getElementById("nom-utilisateur");
     const nomAcheteur = document.getElementById("nom-acheteur");
@@ -17,6 +19,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const nombreDemandes = document.getElementById("nombre-demandes");
     const nombreConversations = document.getElementById("nombre-conversations");
 
+    const badgeMessages = document.getElementById("messages-non-lus");
+    const notificationConversations = document.getElementById("notification-conversations");
+
     const listeProduits = document.getElementById("liste-produits");
     const listeDemandes = document.getElementById("liste-demandes");
     const listeConversations = document.getElementById("liste-conversations");
@@ -24,8 +29,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const formRecherche = document.getElementById("form-recherche");
 
     let tousLesProduits = [];
+    let canalMessages = null;
 
-    // Image par défaut
+    // IMAGE PAR DÉFAUT
     const avatarDefaut =
         "data:image/svg+xml;charset=UTF-8," +
         encodeURIComponent(`
@@ -43,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         };
     }
 
-    // Protection contre l'insertion de code HTML
+    // PROTECTION CONTRE LE CODE HTML
     function echapper(texte) {
         return String(texte ?? "").replace(/[&<>"']/g, caractere => ({
             "&": "&amp;",
@@ -54,16 +60,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         })[caractere]);
     }
 
-    // Vérification de l'utilisateur connecté
-    const { data: { user }, error: erreurConnexion } =
-        await client.auth.getUser();
+    // VÉRIFICATION DE L'UTILISATEUR CONNECTÉ
+    const {
+        data: { user },
+        error: erreurConnexion
+    } = await client.auth.getUser();
 
     if (erreurConnexion || !user) {
         window.location.href = "connexion.html";
         return;
     }
 
-    // Chargement du profil
+    // CHARGEMENT DU PROFIL
     const { data: profil, error: erreurProfil } = await client
         .from("profiles")
         .select("full_name, avatar_url, account_status")
@@ -85,14 +93,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         photoUtilisateur.src = profil.avatar_url;
     }
 
-    // Vérification du domaine acheteur
-    const { data: verification, error: erreurVerification } =
-        await client
-            .from("verification_requests")
-            .select("domain, status")
-            .eq("user_id", user.id)
-            .eq("domain", "acheteur")
-            .maybeSingle();
+    // VÉRIFICATION DU DOMAINE ACHETEUR
+    const { data: verification, error: erreurVerification } = await client
+        .from("verification_requests")
+        .select("domain, status")
+        .eq("user_id", user.id)
+        .eq("domain", "acheteur")
+        .maybeSingle();
 
     if (erreurVerification) {
         console.error("Erreur de vérification :", erreurVerification);
@@ -109,7 +116,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         alert("Votre compte est suspendu. Vous ne pouvez pas effectuer d'achats.");
     }
 
-    // Affichage des produits
+    // AFFICHAGE DES PRODUITS
     function afficherProduits(produits) {
         if (!listeProduits) return;
 
@@ -167,7 +174,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }).join("");
     }
 
-    // Chargement des annonces approuvées
+    // CHARGEMENT DES ANNONCES APPROUVÉES
     async function chargerProduits() {
         if (listeProduits) {
             listeProduits.innerHTML = "<p>Chargement des produits...</p>";
@@ -198,7 +205,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         afficherProduits(tousLesProduits);
     }
 
-    // Recherche et filtres
+    // RECHERCHE ET FILTRES
     if (formRecherche) {
         formRecherche.addEventListener("submit", evenement => {
             evenement.preventDefault();
@@ -261,7 +268,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    // Réinitialisation des filtres
+    // RÉINITIALISATION DES FILTRES
     const boutonReinitialiser =
         document.getElementById("reinitialiser-btn");
 
@@ -272,9 +279,108 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    // Sections en attente de développement
+    // CHARGEMENT DES CONVERSATIONS ET DES MESSAGES NON LUS
+    async function chargerStatistiquesConversations() {
+
+        const { data: participants, error: erreurParticipants } = await client
+            .from("conversation_participants")
+            .select("conversation_id")
+            .eq("user_id", user.id);
+
+        if (erreurParticipants) {
+            console.error("Erreur de chargement des conversations :", erreurParticipants);
+
+            if (nombreConversations) nombreConversations.textContent = "—";
+            if (notificationConversations) {
+                notificationConversations.textContent = "Impossible de charger les conversations";
+            }
+            return;
+        }
+
+        const identifiants = [
+            ...new Set((participants || []).map(item => item.conversation_id))
+        ];
+
+        if (nombreConversations) {
+            nombreConversations.textContent = identifiants.length;
+        }
+
+        // AUCUNE CONVERSATION
+        if (identifiants.length === 0) {
+            if (badgeMessages) {
+                badgeMessages.textContent = "0";
+                badgeMessages.hidden = true;
+            }
+
+            if (notificationConversations) {
+                notificationConversations.textContent = "Aucune nouvelle notification";
+            }
+            return;
+        }
+
+        // RÉCUPÉRATION DES MESSAGES NON LUS
+        const { data: messages, error: erreurMessages } = await client
+            .from("messages")
+            .select("sender_id, is_read")
+            .in("conversation_id", identifiants)
+            .eq("is_read", false);
+
+        if (erreurMessages) {
+            console.error("Erreur de chargement des messages non lus :", erreurMessages);
+
+            if (notificationConversations) {
+                notificationConversations.textContent = "Notifications indisponibles";
+            }
+            return;
+        }
+
+        const messagesNonLus = (messages || []).filter(
+            message => message.sender_id !== user.id
+        ).length;
+
+        // MISE À JOUR DU COMPTEUR
+        if (badgeMessages) {
+            badgeMessages.textContent = messagesNonLus;
+            badgeMessages.hidden = messagesNonLus === 0;
+        }
+
+        // MISE À JOUR DE LA NOTIFICATION
+        if (notificationConversations) {
+            if (messagesNonLus === 0) {
+                notificationConversations.textContent =
+                    "Aucune nouvelle notification";
+            } else {
+                notificationConversations.textContent =
+                    messagesNonLus + (
+                        messagesNonLus > 1
+                            ? " nouveaux messages à lire"
+                            : " nouveau message à lire"
+                    );
+            }
+        }
+    }
+
+    // ACTUALISATION AUTOMATIQUE AVEC SUPABASE REALTIME
+    function activerNotificationsMessages() {
+
+        canalMessages = client
+            .channel("notifications-acheteur-" + user.id)
+            .on(
+                "postgres_changes",
+                {
+                    event: "*",
+                    schema: "public",
+                    table: "messages"
+                },
+                () => {
+                    chargerStatistiquesConversations();
+                }
+            )
+            .subscribe();
+    }
+
+    // SECTIONS EN ATTENTE DE DÉVELOPPEMENT
     if (nombreDemandes) nombreDemandes.textContent = "—";
-    if (nombreConversations) nombreConversations.textContent = "—";
 
     if (listeDemandes) {
         listeDemandes.innerHTML =
@@ -283,15 +389,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (listeConversations) {
         listeConversations.innerHTML =
-            "<p>Votre messagerie sera disponible ici prochainement.</p>";
+            "<p>Ouvrez votre messagerie pour consulter vos conversations.</p>";
     }
 
-    // Déconnexion
+    // DÉCONNEXION
     const boutonDeconnexion =
         document.getElementById("deconnexion-btn");
 
     if (boutonDeconnexion) {
         boutonDeconnexion.addEventListener("click", async () => {
+
+            if (canalMessages) {
+                await client.removeChannel(canalMessages);
+            }
+
             const { error } = await client.auth.signOut();
 
             if (error) {
@@ -304,6 +415,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    // Lancement
+    // LANCEMENT
     await chargerProduits();
+    await chargerStatistiquesConversations();
+    activerNotificationsMessages();
+
 });
