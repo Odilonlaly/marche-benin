@@ -1,11 +1,147 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Transport - MARCHÉ BÉNIN</title>
+
+    <link rel="stylesheet" href="../CSS/transport.css">
 </head>
+
 <body>
-    
+
+    <!-- EN-TÊTE -->
+    <header class="transport-header">
+
+        <a href="../index.html" class="logo">
+            <span>MARCHÉ</span>
+            <strong>BÉNIN</strong>
+        </a>
+
+        <nav class="transport-nav">
+            <a href="../index.html">Accueil</a>
+            <a href="marche.html">Marché</a>
+            <a href="transport.html" class="active">Transport</a>
+            <a href="connexion.html">Connexion</a>
+        </nav>
+
+        <button class="menu-toggle" id="menu-toggle">
+            ☰
+        </button>
+
+    </header>
+
+    <!-- BANNIÈRE -->
+    <section class="transport-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">TRANSPORT AU BÉNIN</span>
+
+            <h1>
+                Trouvez un conducteur<br>
+                pour votre trajet
+            </h1>
+
+            <p>
+                Découvrez les conducteurs disponibles et
+                transportez vos marchandises ou voyagez
+                en toute simplicité.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- RECHERCHE -->
+    <section class="recherche-transport">
+
+        <h2>Rechercher un trajet</h2>
+
+        <div class="recherche-form">
+
+            <div class="champ">
+                <label for="ville-depart">Ville de départ</label>
+                <input
+                    type="text"
+                    id="ville-depart"
+                    placeholder="Ex : Cotonou">
+            </div>
+
+            <div class="champ">
+                <label for="ville-destination">Destination</label>
+                <input
+                    type="text"
+                    id="ville-destination"
+                    placeholder="Ex : Parakou">
+            </div>
+
+            <div class="champ">
+                <label for="date-recherche">Date du trajet</label>
+                <input type="date" id="date-recherche">
+            </div>
+
+            <button id="rechercher-transport">
+                Rechercher
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- LISTE DES TRAJETS -->
+    <main class="transport-main">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="petit-titre">NOS CONDUCTEURS</span>
+                <h2>Trajets disponibles</h2>
+            </div>
+
+            <span id="nombre-trajets">
+                0 trajet disponible
+            </span>
+
+        </div>
+
+        <div id="liste-transports" class="liste-transports">
+
+            <p class="chargement">
+                Chargement des trajets...
+            </p>
+
+        </div>
+
+        <p id="message-transport"></p>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="transport-footer">
+
+        <div class="logo">
+            <span>MARCHÉ</span>
+            <strong>BÉNIN</strong>
+        </div>
+
+        <p>
+            Connecter les producteurs, les acheteurs
+            et les conducteurs partout au Bénin.
+        </p>
+
+        <small>
+            © 2026 MARCHÉ BÉNIN - Tous droits réservés.
+        </small>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/transport.js"></script>
+
 </body>
 </html>
