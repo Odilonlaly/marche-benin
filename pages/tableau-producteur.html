@@ -7,6 +7,7 @@
     <meta name="description" content="Espace producteur Marché Bénin.">
     <title>Mon espace producteur | Marché Bénin</title>
     <link rel="stylesheet" href="../css/tableau-producteur.css">
+    <link rel="stylesheet" href="footer.css">
 </head>
 <body>
 
@@ -179,6 +180,62 @@
     </section>
 
 </main>
+
+    <footer class="footer-marche">
+
+    <div class="footer-contenu">
+
+        <div class="footer-colonne footer-identite">
+            <h2>MARCHÉ <span>BÉNIN</span></h2>
+
+            <p>
+                La plateforme qui connecte producteurs,
+                commerçants, acheteurs et conducteurs
+                partout au Bénin.
+            </p>
+        </div>
+
+        <div class="footer-colonne">
+            <h3>Liens rapides</h3>
+            <a href="../index.html">Accueil</a>
+            <a href="marche.html">Marché</a>
+            <a href="transport.html">Transport</a>
+            <a href="inscription.html">Inscription</a>
+            <a href="connexion.html">Connexion</a>
+        </div>
+
+        <div class="footer-colonne">
+            <h3>Mon espace</h3>
+            <a href="mon-profil.html">Mon profil</a>
+            <a href="messagerie.html">Messagerie</a>
+        </div>
+
+        <div class="footer-colonne">
+            <h3>Contact</h3>
+            <p>Une question ? Contactez-nous.</p>
+            <a href="mailto:contact@marchebenin.com">
+                Nous écrire
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bas">
+        <p>
+            © <span id="annee-footer"></span>
+            MARCHÉ BÉNIN. Tous droits réservés.
+        </p>
+        <p>Connectons le marché béninois.</p>
+        Développé par Odiweb tech solutions
+    </div>
+
+</footer>
+
+<script>
+    document.getElementById("annee-footer").textContent =
+        new Date().getFullYear();
+</script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/supabase.js"></script>
