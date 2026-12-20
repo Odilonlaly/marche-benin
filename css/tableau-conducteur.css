@@ -1,186 +1,245 @@
 
+/* =========================================
+   MARCHÉ BÉNIN - TABLEAU CONDUCTEUR
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --vert: #176b3a;
+    --vert-fonce: #106b3b;
+    --vert-clair: #eaf5ed;
+    --orange: #e85b36;
+    --fond: #f4f7f4;
+    --blanc: #ffffff;
+    --texte: #26332a;
+    --gris: #66736a;
+    --bordure: #e1e9e3;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f4f7f5;
-    color: #26332c;
+    background: var(--fond);
+    color: var(--texte);
 }
 
 /* EN-TÊTE */
+
 .dashboard-header {
-    background: #ffffff;
-    min-height: 75px;
-    padding: 12px 5%;
+    background: var(--vert);
+    color: white;
+    padding: 18px 6%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 .logo {
-    color: #16834a;
-    font-size: 23px;
+    display: flex;
+    gap: 5px;
+    font-size: 21px;
     font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo strong {
+    color: var(--orange);
+}
+
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
 .dashboard-nav a {
-    color: #16834a;
+    color: white;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.dashboard-nav a:hover {
+    color: #ffd39e;
 }
 
 .utilisateur-connecte {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
 }
 
 #photo-utilisateur {
     width: 42px;
     height: 42px;
+    min-width: 42px;
     border-radius: 50%;
     object-fit: cover;
+    border: 2px solid white;
 }
 
 #nom-utilisateur {
+    font-size: 14px;
+    font-weight: bold;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dashboard-header button {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
     font-weight: bold;
 }
 
-#deconnexion-btn {
-    background: #e85b36;
-    color: white;
-    border: none;
-    padding: 10px 14px;
-    border-radius: 6px;
-    cursor: pointer;
+.dashboard-header button:hover {
+    background: #cf4829;
 }
 
 /* CONTENU PRINCIPAL */
+
 .dashboard-container {
     width: 90%;
-    max-width: 1200px;
+    max-width: 1150px;
     margin: 30px auto;
 }
 
-.bienvenue {
+.welcome-section,
+.dashboard-section {
+    background: var(--blanc);
+    padding: 25px;
+    border-radius: 12px;
     margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
 }
 
-.bienvenue h1 {
-    color: #16834a;
-    margin-bottom: 8px;
+.welcome-section {
+    border-left: 5px solid var(--orange);
 }
 
-.bienvenue p {
-    color: #64736a;
-    line-height: 1.6;
+.welcome-section h1 {
+    color: var(--vert);
+    margin-bottom: 10px;
+    font-size: 27px;
+}
+
+.welcome-section p {
+    line-height: 1.7;
+    color: var(--gris);
 }
 
 /* STATISTIQUES */
-.statistiques {
+
+.statistiques,
+.dashboard-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .stat-card {
     background: white;
-    padding: 22px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 23px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    border-bottom: 4px solid var(--vert);
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
 }
 
 .stat-card h3 {
-    color: #64736a;
+    color: var(--gris);
     font-size: 15px;
-    margin-bottom: 12px;
 }
 
 .stat-card p {
-    color: #16834a;
+    color: var(--vert);
     font-size: 28px;
     font-weight: bold;
+    margin-top: 12px;
 }
 
-/* SECTIONS */
-.dashboard-section {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    margin-bottom: 25px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
+/* TITRES */
 
 .dashboard-section h2 {
-    color: #16834a;
+    color: var(--vert);
     margin-bottom: 20px;
+    border-bottom: 1px solid #e5eee7;
+    padding-bottom: 12px;
+    font-size: 21px;
 }
 
-/* FORMULAIRE */
+/* FORMULAIRE DISPONIBILITÉ */
+
 #form-disponibilite {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.form-group label {
+#form-disponibilite label {
+    display: block;
     font-weight: bold;
-    font-size: 14px;
+    margin-bottom: 7px;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+#form-disponibilite input,
+#form-disponibilite select,
+#form-disponibilite textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid #d5ded8;
-    border-radius: 6px;
-    font-size: 14px;
-    outline: none;
+    border: 1px solid #ccd8ce;
+    border-radius: 7px;
+    font-size: 15px;
     background: white;
+    color: var(--texte);
+    font-family: Arial, sans-serif;
+    outline: none;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: #16834a;
-}
-
-.form-group textarea {
-    min-height: 110px;
-    resize: vertical;
+#form-disponibilite input:focus,
+#form-disponibilite select:focus,
+#form-disponibilite textarea:focus {
+    border-color: var(--vert);
+    box-shadow: 0 0 0 3px rgba(23,107,58,0.08);
 }
 
 .form-full {
     grid-column: 1 / -1;
 }
 
+/* BOUTON PUBLICATION */
+
 #publier-disponibilite-btn {
     grid-column: 1 / -1;
-    background: #16834a;
+    background: var(--vert);
     color: white;
-    border: none;
     padding: 14px;
-    border-radius: 6px;
+    border-radius: 7px;
     font-weight: bold;
+    border: none;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 #publier-disponibilite-btn:hover {
-    background: #106b3b;
+    background: var(--vert-fonce);
 }
 
 #publier-disponibilite-btn:disabled {
@@ -190,9 +249,11 @@ body {
 
 #message-disponibilite {
     margin-top: 14px;
+    line-height: 1.5;
 }
 
 /* LISTES */
+
 #liste-disponibilites,
 #liste-trajets,
 #liste-conversations {
@@ -203,10 +264,17 @@ body {
 
 .disponibilite-card,
 .trajet-card {
-    border: 1px solid #e1e9e3;
-    border-radius: 9px;
-    padding: 17px;
-    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    padding: 18px;
+    background: white;
+    transition: 0.2s;
+}
+
+.disponibilite-card:hover,
+.trajet-card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    transform: translateY(-2px);
 }
 
 .disponibilite-card h3,
@@ -219,30 +287,112 @@ body {
 .trajet-card p {
     margin-bottom: 8px;
     line-height: 1.5;
+    color: var(--gris);
 }
 
 .disponibilite-card button,
 .trajet-card button {
     margin-top: 10px;
-    padding: 9px 13px;
-    background: #e85b36;
+    padding: 10px 14px;
+    background: var(--orange);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     cursor: pointer;
+    font-weight: bold;
+}
+
+.disponibilite-card button:hover,
+.trajet-card button:hover {
+    background: #cf4829;
+}
+
+/* MESSAGERIE */
+
+.messagerie-acces {
+    background: var(--vert-clair);
+    border: 1px solid #d5e9da;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.messagerie-acces p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.btn-messagerie {
+    display: inline-block;
+    background: var(--vert);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.btn-messagerie:hover {
+    background: var(--vert-fonce);
+}
+
+/* AUTRES ÉLÉMENTS */
+
+.dashboard-section p {
+    line-height: 1.6;
 }
 
 /* MOBILE */
+
 @media (max-width: 700px) {
+
     .dashboard-header {
+        padding: 14px 4%;
         flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .dashboard-nav {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .dashboard-nav a {
+        font-size: 12px;
+    }
+
+    .utilisateur-connecte {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    #photo-utilisateur {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    #nom-utilisateur {
+        max-width: 85px;
+        font-size: 12px;
+    }
+
+    .dashboard-header button {
+        padding: 9px 11px;
+        font-size: 12px;
     }
 
     .dashboard-container {
         width: 94%;
+        margin: 20px auto;
     }
 
-    .statistiques {
+    .statistiques,
+    .dashboard-stats {
         grid-template-columns: 1fr;
     }
 
@@ -255,11 +405,44 @@ body {
         grid-column: auto;
     }
 
-    .dashboard-section {
+    #liste-disponibilites,
+    #liste-trajets,
+    #liste-conversations {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-section,
+    .welcome-section {
         padding: 17px;
     }
 
-    .utilisateur-connecte {
-        flex-wrap: wrap;
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    .messagerie-acces {
+        padding: 16px;
+    }
+
+    .btn-messagerie {
+        display: block;
+        text-align: center;
+    }
+}
+
+/* PETITS ÉCRANS */
+
+@media (max-width: 360px) {
+
+    .dashboard-nav {
+        gap: 7px;
+    }
+
+    .dashboard-nav a {
+        font-size: 11px;
+    }
+
+    #nom-utilisateur {
+        max-width: 65px;
     }
 }
