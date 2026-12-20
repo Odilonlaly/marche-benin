@@ -80,11 +80,21 @@
                 <p>Vues de mes produits</p>
             </article>
 
-            <article class="stat-card">
-                <span>💬</span>
-                <h3 id="nombre-conversations">0</h3>
-                <p>Mes conversations</p>
-            </article>
+            
+<article class="stat-card stat-conversations">
+    <h3>Mes conversations</h3>
+
+    <a href="messagerie.html" class="lien-conversations">
+       <span>💬</span>
+        <p id="nombre-conversations">0</p>
+        <span id="messages-non-lus" class="badge-messages" hidden>0</span>
+    </a>
+
+    <small id="notification-conversations">
+        Aucune nouvelle notification
+    </small>
+</article>
+            
 
         </section>
 
