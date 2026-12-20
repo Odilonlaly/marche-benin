@@ -8,6 +8,108 @@
     <title>Messagerie | Marché Bénin</title>
 
     <link rel="stylesheet" href="../css/messagerie.css">
+        <style>
+     /* =================================
+   PIED DE PAGE - MARCHÉ BÉNIN
+================================= */
+
+.footer-marche {
+    background: #123d29;
+    color: #ffffff;
+    margin-top: 60px;
+    padding: 45px 6% 0;
+    font-family: Arial, sans-serif;
+}
+
+.footer-contenu {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    gap: 35px;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 35px;
+}
+
+.footer-colonne h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.footer-colonne h2 span {
+    color: #f07818;
+}
+
+.footer-colonne h3 {
+    color: #f07818;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.footer-colonne p {
+    color: #d8e8dd;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-colonne a {
+    display: block;
+    width: fit-content;
+    color: #d8e8dd;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-colonne a:hover {
+    color: #f07818;
+    padding-left: 5px;
+}
+
+.footer-bas {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-bas p {
+    color: #c8d9ce;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 850px) {
+    .footer-contenu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .footer-marche {
+        padding: 35px 6% 0;
+    }
+
+    .footer-contenu {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-bas {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+    </style>
+ 
 </head>
 
 <body>
