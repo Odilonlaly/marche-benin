@@ -3,6 +3,25 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const client = supabaseClient;
 
+    // MENU MOBILE
+const boutonMenu = document.querySelector(".menu-toggle");
+const navigation = document.querySelector(".transport-nav");
+
+if (boutonMenu && navigation) {
+
+    boutonMenu.addEventListener("click", () => {
+        navigation.classList.toggle("active");
+    });
+
+    // Fermer le menu après avoir cliqué sur un lien
+    navigation.querySelectorAll("a").forEach(lien => {
+        lien.addEventListener("click", () => {
+            navigation.classList.remove("active");
+        });
+    });
+
+}
+
     // ÉLÉMENTS HTML
     const listeTransports = document.getElementById("liste-transports");
     const nombreTrajets = document.getElementById("nombre-trajets");
