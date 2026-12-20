@@ -18,33 +18,23 @@ async function verifierAccesAdmin() {
     const { data: estAdmin, error: adminError } =
         await supabaseClient.rpc("is_market_admin");
 
-    if (adminError) {
-        console.error("Erreur de vérification admin :", adminError);
-        alert("Impossible de vérifier les droits administrateur.");
+    if (adminError || estAdmin !== true) {
+        alert("Accès réservé à l'administrateur.");
         window.location.href = "../index.html";
         return false;
     }
-
-    if (estAdmin !== true) {
-        alert("Accès réservé à l'administrateur de MARCHÉ BÉNIN.");
-        window.location.href = "../index.html";
-        return false;
-    }
-
-    console.log("Accès administrateur autorisé.");
 
     return true;
 }
 
 
-// 2. DÉCONNEXION ADMINISTRATEUR
+// 2. DÉCONNEXION
 
 async function deconnexionAdmin() {
 
     const { error } = await supabaseClient.auth.signOut();
 
     if (error) {
-        console.error("Erreur de déconnexion :", error);
         alert("Erreur lors de la déconnexion.");
         return;
     }
@@ -53,7 +43,7 @@ async function deconnexionAdmin() {
 }
 
 
-// 3. AFFICHER UNE INFORMATION EN TOUTE SÉCURITÉ
+// 3. AFFICHER LES INFORMATIONS
 
 function ajouterInformation(carte, titre, valeur) {
 
@@ -76,7 +66,7 @@ function ajouterInformation(carte, titre, valeur) {
 }
 
 
-// 4. AFFICHER LES DOCUMENTS JUSTIFICATIFS
+// 4. AFFICHER UN DOCUMENT
 
 async function afficherDocument(carte, titre, chemin) {
 
@@ -90,7 +80,7 @@ async function afficherDocument(carte, titre, chemin) {
 
     if (!chemin) {
         const absence = document.createElement("p");
-        absence.textContent = "Aucun document fourni.";
+        absence.textContent = "Document non fourni.";
         section.appendChild(absence);
         carte.appendChild(section);
         return;
@@ -102,7 +92,6 @@ async function afficherDocument(carte, titre, chemin) {
     section.appendChild(chargement);
     carte.appendChild(section);
 
-    // Récupérer une URL temporaire sécurisée
     const { data, error } = await supabaseClient
         .storage
         .from("verification-documents")
@@ -112,22 +101,14 @@ async function afficherDocument(carte, titre, chemin) {
 
     if (error || !data?.signedUrl) {
 
-        console.error("Erreur de récupération du document :", error);
+        console.error("Erreur document :", error);
 
         const erreur = document.createElement("p");
-        erreur.textContent =
-            "Impossible d'afficher ce document. Vérifiez les autorisations Storage.";
+        erreur.textContent = "Impossible de charger ce document.";
 
         section.appendChild(erreur);
         return;
     }
-
-    const lien = document.createElement("a");
-
-    lien.href = data.signedUrl;
-    lien.target = "_blank";
-    lien.rel = "noopener noreferrer";
-    lien.textContent = "Ouvrir le document en grand";
 
     const image = document.createElement("img");
 
@@ -136,17 +117,112 @@ async function afficherDocument(carte, titre, chemin) {
     image.className = "admin-document-image";
     image.loading = "lazy";
 
-    image.onerror = () => {
-        image.remove();
-        lien.textContent = "Ouvrir le document";
-    };
+    const lien = document.createElement("a");
+
+    lien.href = data.signedUrl;
+    lien.target = "_blank";
+    lien.rel = "noopener noreferrer";
+    lien.textContent = "Ouvrir le document en grand";
 
     section.appendChild(image);
     section.appendChild(lien);
 }
 
 
-// 5. CHARGER LES DEMANDES DE VÉRIFICATION
+// 5. VALIDER OU REFUSER UNE DEMANDE
+
+async function traiterDemande(id, statut) {
+
+    let commentaire = null;
+
+    if (statut === "verified") {
+
+        const confirmation = confirm(
+            "Confirmer la validation de cette demande ?"
+        );
+
+        if (!confirmation) return;
+
+    } else {
+
+        commentaire = prompt(
+            "Indique le motif du refus de cette demande :"
+        );
+
+        if (commentaire === null) return;
+
+        commentaire = commentaire.trim();
+
+        if (!commentaire) {
+            alert("Le motif du refus est obligatoire.");
+            return;
+        }
+    }
+
+    const { error } = await supabaseClient.rpc(
+        "admin_review_verification",
+        {
+            p_request_id: id,
+            p_status: statut,
+            p_comment: commentaire
+        }
+    );
+
+    if (error) {
+
+        console.error("Erreur de traitement :", error);
+
+        alert("Impossible de traiter cette demande : " + error.message);
+
+        return;
+    }
+
+    alert(
+        statut === "verified"
+            ? "Demande validée avec succès."
+            : "Demande refusée avec succès."
+    );
+
+    await chargerDemandes();
+}
+
+
+// 6. CRÉER LES BOUTONS DE DÉCISION
+
+function ajouterBoutonsDecision(carte, demande) {
+
+    const zoneBoutons = document.createElement("div");
+
+    zoneBoutons.className = "admin-actions";
+
+    const boutonValider = document.createElement("button");
+
+    boutonValider.type = "button";
+    boutonValider.textContent = "Valider";
+    boutonValider.className = "admin-btn-valider";
+
+    boutonValider.addEventListener("click", () => {
+        traiterDemande(demande.id, "verified");
+    });
+
+    const boutonRefuser = document.createElement("button");
+
+    boutonRefuser.type = "button";
+    boutonRefuser.textContent = "Refuser";
+    boutonRefuser.className = "admin-btn-refuser";
+
+    boutonRefuser.addEventListener("click", () => {
+        traiterDemande(demande.id, "rejected");
+    });
+
+    zoneBoutons.appendChild(boutonValider);
+    zoneBoutons.appendChild(boutonRefuser);
+
+    carte.appendChild(zoneBoutons);
+}
+
+
+// 7. CHARGER LES DEMANDES
 
 async function chargerDemandes() {
 
@@ -179,53 +255,52 @@ async function chargerDemandes() {
 
         console.error("Erreur de chargement :", error);
 
-        zone.textContent =
-            "Impossible de charger les demandes. Vérifiez les autorisations Supabase.";
+        zone.textContent = "Impossible de charger les demandes.";
 
         return;
     }
 
     const demandes = data || [];
 
-    // Compter les demandes en attente
+    // Nombre de demandes en attente
 
-    const demandesEnAttente =
-        demandes.filter(demande => demande.status === "pending").length;
+    const nombreAttente = demandes.filter(
+        demande => demande.status === "pending"
+    ).length;
 
     document.getElementById("demandes-attente").textContent =
-        demandesEnAttente;
+        nombreAttente;
 
     zone.replaceChildren();
 
     if (demandes.length === 0) {
 
-        zone.textContent =
-            "Aucune demande de vérification pour le moment.";
+        zone.textContent = "Aucune demande de vérification.";
 
         return;
     }
 
-    // Afficher toutes les demandes, même celles déjà validées
+    // Afficher toutes les demandes
 
     for (const demande of demandes) {
 
         const carte = document.createElement("article");
+
         carte.className = "demande-card";
 
         // Statut
 
-        let statut = "Inconnu";
-
-        if (demande.status === "pending") {
-            statut = "En attente";
-        } else if (demande.status === "verified") {
-            statut = "Validée";
-        } else if (demande.status === "rejected") {
-            statut = "Rejetée";
-        }
+        const statuts = {
+            pending: "En attente",
+            verified: "Validée",
+            rejected: "Refusée"
+        };
 
         const titre = document.createElement("h3");
-        titre.textContent = statut + " - " + demande.domain;
+
+        titre.textContent =
+            (statuts[demande.status] || "Inconnu")
+            + " - " + demande.domain;
 
         carte.appendChild(titre);
 
@@ -236,7 +311,7 @@ async function chargerDemandes() {
         ajouterInformation(carte, "Commune", demande.commune);
         ajouterInformation(carte, "Arrondissement", demande.arrondissement);
 
-        // Informations conducteur
+        // Informations du conducteur
 
         if (demande.domain === "conducteur") {
 
@@ -259,14 +334,22 @@ async function chargerDemandes() {
                 "Catégorie du permis",
                 demande.permit_category
             );
+        }
 
-            // Documents du conducteur
+        // Carte CIP : pour tous les domaines
 
-            await afficherDocument(
-                carte,
-                "Carte CIP",
-                demande.cip_document_path
-            );
+        await afficherDocument(
+            carte,
+            "Carte CIP",
+            demande.cip_document_path
+        );
+
+        // Permis : pour les conducteurs en attente
+
+        if (
+            demande.domain === "conducteur" &&
+            demande.status === "pending"
+        ) {
 
             await afficherDocument(
                 carte,
@@ -289,6 +372,17 @@ async function chargerDemandes() {
                 : "Non renseignée"
         );
 
+        // Boutons uniquement pour les demandes
+        // en attente de commerçant ou conducteur
+
+        if (
+            demande.status === "pending" &&
+            ["commercant", "conducteur"].includes(demande.domain)
+        ) {
+
+            ajouterBoutonsDecision(carte, demande);
+        }
+
         zone.appendChild(carte);
     }
 
@@ -296,20 +390,19 @@ async function chargerDemandes() {
 }
 
 
-// 6. INITIALISATION DE L'ESPACE ADMINISTRATEUR
+// 8. INITIALISATION
 
 document.addEventListener("DOMContentLoaded", async () => {
 
     const accesAutorise = await verifierAccesAdmin();
 
-    if (!accesAutorise) {
-        return;
-    }
+    if (!accesAutorise) return;
 
     const boutonDeconnexion =
         document.getElementById("deconnexion-btn");
 
     if (boutonDeconnexion) {
+
         boutonDeconnexion.addEventListener(
             "click",
             deconnexionAdmin
@@ -317,5 +410,4 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     await chargerDemandes();
-
 });
