@@ -314,3 +314,38 @@ body {
         padding: 13px 14px;
     }
 }
+
+/* BADGE DES MESSAGES NON LUS */
+.conversation-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-non-lus {
+    min-width: 23px;
+    height: 23px;
+    padding: 0 7px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #f07818;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50px;
+}
+
+.conversation-apercu {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.message-statut {
+    display: block;
+    text-align: right;
+    font-size: 11px;
+    margin-top: 5px;
+    color: #d9f5df;
+}
