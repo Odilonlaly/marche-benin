@@ -4,27 +4,33 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 async function initialiserMonProfil() {
+
     const form = document.getElementById("mon-profil-form");
     const message = document.getElementById("profil-message");
     const bouton = document.getElementById("enregistrer-btn");
     const photoInput = document.getElementById("photo-input");
     const photoPreview = document.getElementById("photo-preview");
     const photoDefaut = document.getElementById("photo-defaut");
+    const lienTableauBord = document.getElementById("retour-tableau-bord");
 
     let utilisateur = null;
     let demandeVerification = null;
     let fichierPhoto = null;
 
+    // AFFICHER LES MESSAGES
     function afficherMessage(texte, type = "erreur") {
         message.textContent = texte;
         message.className = `profil-message ${type}`;
     }
 
+    // AFFICHER LA PHOTO
     function afficherPhoto(url) {
+
         if (url) {
             photoPreview.src = url;
             photoPreview.hidden = false;
             photoDefaut.style.display = "none";
+
         } else {
             photoPreview.hidden = true;
             photoPreview.removeAttribute("src");
@@ -32,7 +38,9 @@ async function initialiserMonProfil() {
         }
     }
 
+    // AFFICHER LE DOMAINE ET SON STATUT
     function afficherDomaine(domaine, statut) {
+
         const domaines = {
             producteur: "Producteur",
             commercant: "Commerçant",
@@ -54,7 +62,8 @@ async function initialiserMonProfil() {
     }
 
     try {
-        // Vérifier la connexion
+
+        // VÉRIFIER LA CONNEXION
         const { data: authData, error: authError } =
             await supabaseClient.auth.getUser();
 
@@ -65,7 +74,7 @@ async function initialiserMonProfil() {
 
         utilisateur = authData.user;
 
-        // Charger le profil personnel
+        // CHARGER LE PROFIL PERSONNEL
         const { data: profil, error: profilError } =
             await supabaseClient
                 .from("profiles")
@@ -86,7 +95,7 @@ async function initialiserMonProfil() {
 
         afficherPhoto(profil.avatar_url);
 
-        // Charger le domaine et la localisation de vérification
+        // CHARGER LA DEMANDE DE VÉRIFICATION
         const { data: demande, error: demandeError } =
             await supabaseClient
                 .from("verification_requests")
@@ -106,7 +115,25 @@ async function initialiserMonProfil() {
 
         afficherDomaine(demande.domain, demande.status);
 
-        // Charger le profil vendeur s'il existe
+        // REDIRECTION AUTOMATIQUE VERS LE BON TABLEAU DE BORD
+        const tableauxDeBord = {
+            producteur: "tableau-producteur.html",
+            commercant: "tableau-commercant.html",
+            acheteur: "tableau-acheteur.html",
+            conducteur: "tableau-conducteur.html"
+        };
+
+        if (
+            demande.status === "verified" &&
+            tableauxDeBord[demande.domain]
+        ) {
+            lienTableauBord.href = tableauxDeBord[demande.domain];
+
+        } else {
+            lienTableauBord.href = "profil.html";
+        }
+
+        // CHARGER LE PROFIL VENDEUR S'IL EXISTE
         const { data: profilVendeur, error: vendeurError } =
             await supabaseClient
                 .from("seller_profiles")
@@ -116,7 +143,7 @@ async function initialiserMonProfil() {
 
         if (vendeurError) throw vendeurError;
 
-        // Priorité aux informations du profil vendeur
+        // PRIORITÉ AUX INFORMATIONS DU PROFIL VENDEUR
         const localisation = profilVendeur || demande;
 
         document.getElementById("departement").value =
@@ -132,16 +159,21 @@ async function initialiserMonProfil() {
             localisation.village || "";
 
     } catch (error) {
+
         console.error("Erreur de chargement :", error);
+
         afficherMessage(
-            error.message || "Impossible de charger les informations du profil."
+            error.message ||
+            "Impossible de charger les informations du profil."
         );
+
         bouton.disabled = true;
         return;
     }
 
-    // Prévisualiser une nouvelle photo
+    // PRÉVISUALISER UNE NOUVELLE PHOTO
     photoInput.addEventListener("change", () => {
+
         const fichier = photoInput.files[0];
 
         if (!fichier) return;
@@ -153,26 +185,40 @@ async function initialiserMonProfil() {
         ];
 
         if (!formatsAutorises.includes(fichier.type)) {
-            afficherMessage("Format non accepté. Choisis une image JPG, PNG ou WEBP.");
+
+            afficherMessage(
+                "Format non accepté. Choisis une image JPG, PNG ou WEBP."
+            );
+
             photoInput.value = "";
             fichierPhoto = null;
             return;
         }
 
         if (fichier.size > 5 * 1024 * 1024) {
-            afficherMessage("La photo ne doit pas dépasser 5 Mo.");
+
+            afficherMessage(
+                "La photo ne doit pas dépasser 5 Mo."
+            );
+
             photoInput.value = "";
             fichierPhoto = null;
             return;
         }
 
         fichierPhoto = fichier;
+
         afficherPhoto(URL.createObjectURL(fichier));
-        afficherMessage("Nouvelle photo sélectionnée. N'oublie pas d'enregistrer.", "succes");
+
+        afficherMessage(
+            "Nouvelle photo sélectionnée. N'oublie pas d'enregistrer.",
+            "succes"
+        );
     });
 
-    // Enregistrer les modifications
+    // ENREGISTRER LES MODIFICATIONS
     form.addEventListener("submit", async (event) => {
+
         event.preventDefault();
 
         bouton.disabled = true;
@@ -180,6 +226,7 @@ async function initialiserMonProfil() {
         message.textContent = "";
 
         try {
+
             const nomComplet =
                 document.getElementById("nom-complet").value.trim();
 
@@ -198,36 +245,54 @@ async function initialiserMonProfil() {
             const village =
                 document.getElementById("village").value.trim();
 
-            if (!nomComplet || !telephone || !departement ||
-                !commune || !arrondissement || !village) {
-                throw new Error("Tous les champs obligatoires doivent être remplis.");
+            if (
+                !nomComplet ||
+                !telephone ||
+                !departement ||
+                !commune ||
+                !arrondissement ||
+                !village
+            ) {
+                throw new Error(
+                    "Tous les champs obligatoires doivent être remplis."
+                );
             }
 
             let nouvellePhotoUrl = null;
 
-            // Envoyer la nouvelle photo si l'utilisateur en a choisi une
+            // ENVOYER LA NOUVELLE PHOTO
             if (fichierPhoto) {
-                const extension = fichierPhoto.name.split(".").pop().toLowerCase();
+
+                const extensions = {
+                    "image/jpeg": "jpg",
+                    "image/png": "png",
+                    "image/webp": "webp"
+                };
+
+                const extension = extensions[fichierPhoto.type];
+
                 const nomFichier =
                     `${utilisateur.id}/${Date.now()}.${extension}`;
 
-                const { error: uploadError } = await supabaseClient.storage
-                    .from("profile-photos")
-                    .upload(nomFichier, fichierPhoto, {
-                        contentType: fichierPhoto.type,
-                        upsert: false
-                    });
+                const { error: uploadError } =
+                    await supabaseClient.storage
+                        .from("profile-photos")
+                        .upload(nomFichier, fichierPhoto, {
+                            contentType: fichierPhoto.type,
+                            upsert: false
+                        });
 
                 if (uploadError) throw uploadError;
 
-                const { data: urlData } = supabaseClient.storage
-                    .from("profile-photos")
-                    .getPublicUrl(nomFichier);
+                const { data: urlData } =
+                    supabaseClient.storage
+                        .from("profile-photos")
+                        .getPublicUrl(nomFichier);
 
                 nouvellePhotoUrl = urlData.publicUrl;
             }
 
-            // Modifier les informations personnelles
+            // MODIFIER LES INFORMATIONS PERSONNELLES
             const modificationsProfil = {
                 full_name: nomComplet,
                 phone: telephone,
@@ -238,14 +303,15 @@ async function initialiserMonProfil() {
                 modificationsProfil.avatar_url = nouvellePhotoUrl;
             }
 
-            const { error: updateProfilError } = await supabaseClient
-                .from("profiles")
-                .update(modificationsProfil)
-                .eq("id", utilisateur.id);
+            const { error: updateProfilError } =
+                await supabaseClient
+                    .from("profiles")
+                    .update(modificationsProfil)
+                    .eq("id", utilisateur.id);
 
             if (updateProfilError) throw updateProfilError;
 
-            // Préparer la nouvelle localisation
+            // PRÉPARER LA NOUVELLE LOCALISATION
             const nouvelleLocalisation = {
                 departement,
                 commune,
@@ -254,15 +320,16 @@ async function initialiserMonProfil() {
                 updated_at: new Date().toISOString()
             };
 
-            // Mettre à jour la demande de vérification
-            const { error: updateDemandeError } = await supabaseClient
-                .from("verification_requests")
-                .update(nouvelleLocalisation)
-                .eq("user_id", utilisateur.id);
+            // METTRE À JOUR LA DEMANDE DE VÉRIFICATION
+            const { error: updateDemandeError } =
+                await supabaseClient
+                    .from("verification_requests")
+                    .update(nouvelleLocalisation)
+                    .eq("user_id", utilisateur.id);
 
             if (updateDemandeError) throw updateDemandeError;
 
-            // Mettre à jour le profil vendeur s'il existe
+            // METTRE À JOUR LE PROFIL VENDEUR S'IL EXISTE
             const { data: vendeurExistant, error: vendeurRechercheError } =
                 await supabaseClient
                     .from("seller_profiles")
@@ -273,10 +340,12 @@ async function initialiserMonProfil() {
             if (vendeurRechercheError) throw vendeurRechercheError;
 
             if (vendeurExistant) {
-                const { error: updateVendeurError } = await supabaseClient
-                    .from("seller_profiles")
-                    .update(nouvelleLocalisation)
-                    .eq("id", utilisateur.id);
+
+                const { error: updateVendeurError } =
+                    await supabaseClient
+                        .from("seller_profiles")
+                        .update(nouvelleLocalisation)
+                        .eq("id", utilisateur.id);
 
                 if (updateVendeurError) throw updateVendeurError;
             }
@@ -287,19 +356,24 @@ async function initialiserMonProfil() {
             );
 
             if (nouvellePhotoUrl) {
+
                 afficherPhoto(nouvellePhotoUrl);
+
                 fichierPhoto = null;
                 photoInput.value = "";
             }
 
         } catch (error) {
+
             console.error("Erreur d'enregistrement :", error);
 
             afficherMessage(
-                error.message || "Une erreur est survenue pendant l'enregistrement."
+                error.message ||
+                "Une erreur est survenue pendant l'enregistrement."
             );
 
         } finally {
+
             bouton.disabled = false;
             bouton.textContent = "Enregistrer les modifications";
         }
