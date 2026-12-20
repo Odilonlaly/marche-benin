@@ -1,21 +1,7 @@
 
-/* ========================================
+/* =========================================
    MARCHÉ BÉNIN - TABLEAU DE BORD COMMERCANT
-======================================== */
-
-:root {
-    --vert: #168447;
-    --vert-fonce: #106638;
-    --vert-clair: #e9f7ef;
-    --orange: #f39a24;
-    --fond: #f4f7f5;
-    --blanc: #ffffff;
-    --texte: #26352c;
-    --gris: #718078;
-    --bordure: #e5ebe7;
-    --rouge: #dc3545;
-    --ombre: 0 4px 18px rgba(0, 0, 0, 0.05);
-}
+========================================= */
 
 * {
     margin: 0;
@@ -23,312 +9,253 @@
     box-sizing: border-box;
 }
 
+:root {
+    --vert: #176b3a;
+    --vert-fonce: #10532d;
+    --vert-clair: #eaf5ed;
+    --orange: #f28c28;
+    --fond: #f4f7f4;
+    --blanc: #ffffff;
+    --texte: #26332a;
+    --gris: #66736a;
+    --bordure: #e0e8e0;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
     background: var(--fond);
     color: var(--texte);
-    line-height: 1.6;
 }
 
-/* ========================================
-   ENTÊTE
-======================================== */
+/* EN-TÊTE */
 
 .dashboard-header {
-    width: 100%;
-    min-height: 75px;
-    background: var(--blanc);
+    background: var(--vert);
+    color: white;
+    padding: 18px 6%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 12px 5%;
-    border-bottom: 1px solid var(--bordure);
-    box-shadow: var(--ombre);
-    gap: 20px;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-.dashboard-header .logo {
-    color: var(--vert);
-    font-size: 23px;
-    font-weight: 800;
+.logo {
+    display: flex;
+    gap: 5px;
+    font-size: 21px;
+    font-weight: bold;
     white-space: nowrap;
 }
 
-.dashboard-header nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
+.logo strong {
+    color: var(--orange);
 }
 
-.dashboard-header nav a {
-    color: var(--texte);
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-nav a {
+    color: white;
     text-decoration: none;
-    font-size: 14px;
     font-weight: 600;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
-.dashboard-header nav a:hover {
-    color: var(--vert);
+.dashboard-nav a:hover {
+    color: #ffd39e;
 }
 
-.dashboard-header nav a.active {
-    color: var(--vert);
-}
-
-.user-section {
+.utilisateur-connecte {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
 }
 
 #photo-utilisateur {
     width: 42px;
     height: 42px;
+    min-width: 42px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid var(--vert);
-    background: var(--vert-clair);
+    border: 2px solid white;
 }
 
 #nom-utilisateur {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: bold;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-#deconnexion-btn {
-    background: #fff0f0;
-    color: var(--rouge);
-    border: none;
-    padding: 9px 13px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-#deconnexion-btn:hover {
-    background: var(--rouge);
+.dashboard-header button {
+    background: var(--orange);
     color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
-/* ========================================
-   CONTENU PRINCIPAL
-======================================== */
+.dashboard-header button:hover {
+    background: #dc7415;
+}
 
-main {
-    width: 100%;
-    max-width: 1200px;
+/* CONTENU PRINCIPAL */
+
+.dashboard-container {
+    width: 90%;
+    max-width: 1150px;
     margin: 30px auto;
-    padding: 0 20px;
 }
 
-section {
-    margin-bottom: 30px;
+.welcome-section,
+.dashboard-section {
+    background: var(--blanc);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
 }
-
-h1, h2, h3 {
-    line-height: 1.3;
-}
-
-h2 {
-    font-size: 21px;
-    margin-bottom: 18px;
-    color: var(--texte);
-}
-
-/* ========================================
-   BIENVENUE
-======================================== */
 
 .welcome-section {
-    background: linear-gradient(120deg, #116b3c, #209657);
-    color: white;
-    padding: 30px;
-    border-radius: 16px;
-    margin-bottom: 25px;
-    position: relative;
-    overflow: hidden;
-}
-
-.welcome-section::after {
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
-    right: -40px;
-    top: -60px;
+    border-left: 5px solid var(--orange);
 }
 
 .welcome-section h1 {
+    color: var(--vert);
+    margin-bottom: 10px;
     font-size: 27px;
-    margin-bottom: 8px;
 }
 
 .welcome-section p {
-    font-size: 15px;
-    opacity: 0.95;
+    line-height: 1.7;
+    color: var(--gris);
 }
 
-#nom-commercant {
-    color: #ffca72;
-}
-
-/* ========================================
-   STATISTIQUES
-======================================== */
+/* STATISTIQUES */
 
 .stats-container,
-.stats-section {
+.stats-section,
+.dashboard-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .stat-card {
     background: var(--blanc);
-    padding: 22px;
-    border-radius: 13px;
-    border: 1px solid var(--bordure);
-    box-shadow: var(--ombre);
-    transition: 0.3s;
+    padding: 23px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    border-bottom: 4px solid var(--vert);
+    transition: 0.2s;
 }
 
 .stat-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
 }
 
 .stat-card h3 {
-    font-size: 14px;
     color: var(--gris);
-    font-weight: 500;
-    margin-bottom: 10px;
+    font-size: 15px;
 }
 
-.stat-card p,
-.stat-card span {
-    font-size: 27px;
-    font-weight: 800;
+.stat-card p {
     color: var(--vert);
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 12px;
 }
 
-/* ========================================
-   FORMULAIRES
-======================================== */
+/* SECTIONS */
 
-#form-publication,
-form {
-    background: var(--blanc);
-    padding: 25px;
-    border-radius: 14px;
-    border: 1px solid var(--bordure);
-    box-shadow: var(--ombre);
+.dashboard-section h2 {
+    color: var(--vert);
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5eee7;
+    padding-bottom: 12px;
+    font-size: 21px;
 }
 
-label {
+/* FORMULAIRES */
+
+.dashboard-section label {
     display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 7px;
-    color: var(--texte);
+    font-weight: bold;
+    margin: 15px 0 7px;
 }
 
-input,
-select,
+.dashboard-section input,
+.dashboard-section select,
+.dashboard-section textarea,
 textarea {
     width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #dce5df;
-    border-radius: 8px;
-    outline: none;
-    background: #fff;
+    padding: 12px;
+    border: 1px solid #ccd8ce;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
     color: var(--texte);
-    font-family: inherit;
-    font-size: 14px;
-    margin-bottom: 17px;
-    transition: 0.3s;
+    font-family: Arial, sans-serif;
+    outline: none;
 }
 
-input:focus,
-select:focus,
+.dashboard-section input:focus,
+.dashboard-section select:focus,
+.dashboard-section textarea:focus,
 textarea:focus {
     border-color: var(--vert);
-    box-shadow: 0 0 0 3px rgba(22, 132, 71, 0.1);
+    box-shadow: 0 0 0 3px rgba(23,107,58,0.08);
 }
 
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
+/* BOUTONS */
 
-input[type="file"] {
-    padding: 10px;
-    background: #f8faf9;
-}
-
-input[type="number"] {
-    appearance: textfield;
-}
-
-button {
-    font-family: inherit;
-}
-
-/* ========================================
-   BOUTON PUBLICATION
-======================================== */
-
-#publier-btn {
-    width: 100%;
-    padding: 14px;
+.dashboard-section button {
+    padding: 12px 18px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 7px;
     background: var(--vert);
     color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
-#publier-btn:hover {
+.dashboard-section button:hover {
     background: var(--vert-fonce);
 }
 
-#publier-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-#message-publication {
-    margin-top: 12px;
-    font-size: 14px;
-}
-
-/* ========================================
-   LISTE DES PRODUITS
-======================================== */
+/* LISTE DES PRODUITS */
 
 #liste-produits {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
 }
 
 .product-card {
-    background: var(--blanc);
+    background: white;
     border: 1px solid var(--bordure);
-    border-radius: 13px;
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: var(--ombre);
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
 .product-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
 }
 
 .product-card img {
@@ -339,182 +266,116 @@ button {
 }
 
 .product-card h3 {
+    color: var(--vert);
     font-size: 17px;
-    padding: 14px 15px 5px;
+    padding: 13px 13px 5px;
 }
 
 .product-card p {
-    padding: 0 15px;
     color: var(--gris);
     font-size: 14px;
+    line-height: 1.5;
+    padding: 0 13px;
+    margin-bottom: 6px;
 }
 
 .product-card button {
-    margin: 14px 15px;
-    padding: 9px 14px;
-    border: none;
-    border-radius: 7px;
-    background: #fff0f0;
-    color: var(--rouge);
-    font-weight: 600;
-    cursor: pointer;
+    margin: 12px;
+    padding: 10px 13px;
 }
 
-.product-card button:hover {
-    background: var(--rouge);
+/* MESSAGERIE */
+
+.messagerie-acces {
+    background: var(--vert-clair);
+    border: 1px solid #d5e9da;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.messagerie-acces p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.btn-messagerie {
+    display: inline-block;
+    background: var(--vert);
     color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.2s;
 }
 
-/* ========================================
-   CONVERSATIONS ET TRAJETS
-======================================== */
-
-#liste-conversations,
-#liste-trajets {
-    background: var(--blanc);
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid var(--bordure);
-    min-height: 80px;
-    box-shadow: var(--ombre);
+.btn-messagerie:hover {
+    background: var(--vert-fonce);
 }
 
-#liste-conversations p,
-#liste-trajets p {
-    color: var(--gris);
-    font-size: 14px;
+/* AUTRES ÉLÉMENTS */
+
+.dashboard-section p {
+    line-height: 1.6;
 }
 
-/* ========================================
-   RESPONSIVE TABLETTE
-======================================== */
+.dashboard-section a {
+    transition: 0.2s;
+}
 
-@media (max-width: 900px) {
+/* RESPONSIVE TABLETTE ET MOBILE */
+
+@media (max-width: 700px) {
 
     .dashboard-header {
+        padding: 14px 4%;
         flex-wrap: wrap;
-        padding: 15px 4%;
-    }
-
-    .dashboard-header nav {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 18px;
-    }
-
-    .stats-container,
-    .stats-section {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* ========================================
-   RESPONSIVE MOBILE
-======================================== */
-
-@media (max-width: 600px) {
-
-    body {
-        font-size: 14px;
-    }
-
-    .dashboard-header {
-        padding: 12px 15px;
         gap: 12px;
     }
 
-    .dashboard-header .logo {
+    .logo {
         font-size: 19px;
     }
 
-    .user-section {
-        gap: 7px;
+    .dashboard-nav {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .dashboard-nav a {
+        font-size: 12px;
+    }
+
+    .utilisateur-connecte {
+        gap: 6px;
     }
 
     #photo-utilisateur {
-        width: 35px;
-        height: 35px;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
     }
 
     #nom-utilisateur {
+        max-width: 85px;
         font-size: 12px;
-        max-width: 90px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
     }
 
-    #deconnexion-btn {
-        padding: 7px 9px;
-        font-size: 11px;
-    }
-
-    .dashboard-header nav {
-        gap: 10px;
-        justify-content: flex-start;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 5px;
-    }
-
-    .dashboard-header nav a {
+    .dashboard-header button {
+        padding: 9px 11px;
         font-size: 12px;
-        white-space: nowrap;
     }
 
-    main {
+    .dashboard-container {
+        width: 94%;
         margin: 20px auto;
-        padding: 0 13px;
-    }
-
-    .welcome-section {
-        padding: 23px 18px;
-        border-radius: 12px;
-    }
-
-    .welcome-section h1 {
-        font-size: 21px;
-    }
-
-    .welcome-section p {
-        font-size: 13px;
-    }
-
-    h2 {
-        font-size: 18px;
     }
 
     .stats-container,
-    .stats-section {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .stat-card {
-        padding: 15px 12px;
-    }
-
-    .stat-card h3 {
-        font-size: 12px;
-    }
-
-    .stat-card p,
-    .stat-card span {
-        font-size: 22px;
-    }
-
-    #form-publication,
-    form {
-        padding: 17px 14px;
-    }
-
-    input,
-    select,
-    textarea {
-        padding: 11px;
-        font-size: 14px;
+    .stats-section,
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     #liste-produits {
@@ -541,16 +402,38 @@ button {
         padding: 8px 10px;
         font-size: 12px;
     }
+
+    .welcome-section,
+    .dashboard-section {
+        padding: 18px;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+
+    textarea {
+        padding: 11px;
+        font-size: 14px;
+    }
+
+    .messagerie-acces {
+        padding: 16px;
+    }
+
+    .btn-messagerie {
+        display: block;
+        text-align: center;
+    }
 }
 
-/* ========================================
-   PETITS ÉCRANS
-======================================== */
+/* PETITS ÉCRANS */
 
 @media (max-width: 360px) {
 
     .stats-container,
-    .stats-section {
+    .stats-section,
+    .dashboard-stats {
         grid-template-columns: 1fr;
     }
 
@@ -558,7 +441,20 @@ button {
         grid-template-columns: 1fr;
     }
 
-    .user-section {
+    .user-section,
+    .utilisateur-connecte {
         flex-wrap: wrap;
+    }
+
+    .dashboard-nav {
+        gap: 7px;
+    }
+
+    .dashboard-nav a {
+        font-size: 11px;
+    }
+
+    #nom-utilisateur {
+        max-width: 65px;
     }
 }
