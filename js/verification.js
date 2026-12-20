@@ -254,10 +254,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             // DÉFINIR LE STATUT
             let statut = (
-                domaine === "producteur" ||
-                domaine === "acheteur"
-            ) ? "verified" : "pending";
-
+    domaine === "producteur" ||
+    domaine === "acheteur" ||
+    domaine === "commercant"
+) ? "verified" : "pending";
+            
             if (
                 demandeExistante &&
                 demandeExistante.status === "verified"
