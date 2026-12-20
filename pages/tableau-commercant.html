@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Espace commerçant Marché Bénin.">
+
+    <title>Mon espace commerçant | Marché Bénin</title>
+
+    <link rel="stylesheet" href="../css/tableau-commercant.css">
+</head>
+
+<body>
+
+    <!-- EN-TÊTE -->
+
+    <header class="dashboard-header">
+
+        <a href="../index.html" class="logo">
+            <span>MARCHÉ</span>
+            <strong>BÉNIN</strong>
+        </a>
+
+        <nav class="dashboard-nav">
+            <a href="mon-profil.html">Mon profil</a>
+        </nav>
+
+        <div class="utilisateur-connecte">
+            <img
+                id="photo-utilisateur"
+                src="../images/avatar-default.png"
+                alt="Photo de profil"
+            >
+
+            <span id="nom-utilisateur">Chargement...</span>
+
+            <button id="deconnexion-btn">
+                Déconnexion
+            </button>
+        </div>
+
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <!-- BIENVENUE -->
+
+        <section class="welcome-section">
+
+            <div>
+                <h1>Bienvenue, <span id="nom-commercant">Commerçant</span> !</h1>
+
+                <p>
+                    Gérez votre commerce et développez votre activité
+                    sur Marché Bénin.
+                </p>
+            </div>
+
+            <span class="role-badge">🏪 Espace commerçant</span>
+
+        </section>
+
+
+        <!-- STATISTIQUES -->
+
+        <section class="stats-container">
+
+            <article class="stat-card">
+                <span>📦</span>
+                <h3 id="nombre-produits">0</h3>
+                <p>Mes produits publiés</p>
+            </article>
+
+            <article class="stat-card">
+                <span>👁️</span>
+                <h3 id="nombre-vues">0</h3>
+                <p>Vues de mes produits</p>
+            </article>
+
+            <article class="stat-card">
+                <span>💬</span>
+                <h3 id="nombre-conversations">0</h3>
+                <p>Mes conversations</p>
+            </article>
+
+        </section>
+
+
+        <!-- PUBLICATION -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Publier un produit</h2>
+                <p>Présentez les produits que vous commercialisez.</p>
+            </div>
+
+            <form id="form-publication">
+
+                <div class="form-group">
+                    <label for="titre-produit">Nom du produit *</label>
+                    <input
+                        type="text"
+                        id="titre-produit"
+                        placeholder="Exemple : Maïs jaune"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="categorie-produit">Catégorie *</label>
+                    <select id="categorie-produit" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="Céréales">Céréales</option>
+                        <option value="Tubercules">Tubercules</option>
+                        <option value="Légumineuses">Légumineuses</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Légumes">Légumes</option>
+                        <option value="Produits transformés">Produits transformés</option>
+                        <option value="Autres">Autres</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description-produit">Description *</label>
+                    <textarea
+                        id="description-produit"
+                        rows="4"
+                        placeholder="Décrivez votre produit..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="quantite-produit">Quantité *</label>
+                        <input
+                            type="number"
+                            id="quantite-produit"
+                            min="0.01"
+                            step="any"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unite-produit">Unité *</label>
+                        <select id="unite-produit" required>
+                            <option value="">Choisir</option>
+                            <option value="kg">Kilogramme (kg)</option>
+                            <option value="sac">Sac</option>
+                            <option value="tonne">Tonne</option>
+                            <option value="litre">Litre</option>
+                            <option value="pièce">Pièce</option>
+                            <option value="caisse">Caisse</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="prix-produit">Prix en FCFA *</label>
+                    <input
+                        type="number"
+                        id="prix-produit"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="departement-produit">Département *</label>
+                    <select id="departement-produit" required>
+                        <option value="">Choisir un département</option>
+                        <option>Alibori</option>
+                        <option>Atacora</option>
+                        <option>Atlantique</option>
+                        <option>Borgou</option>
+                        <option>Collines</option>
+                        <option>Couffo</option>
+                        <option>Donga</option>
+                        <option>Littoral</option>
+                        <option>Mono</option>
+                        <option>Ouémé</option>
+                        <option>Plateau</option>
+                        <option>Zou</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="commune-produit">Commune *</label>
+                    <input
+                        type="text"
+                        id="commune-produit"
+                        placeholder="Votre commune"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="village-produit">Village ou quartier *</label>
+                    <input
+                        type="text"
+                        id="village-produit"
+                        placeholder="Votre village ou quartier"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="image-produit">Photo du produit *</label>
+                    <input
+                        type="file"
+                        id="image-produit"
+                        accept="image/jpeg,image/png,image/webp"
+                        required
+                    >
+                    <small>Formats JPG, PNG et WEBP. Maximum 5 Mo.</small>
+                </div>
+
+                <button type="submit" id="publier-btn">
+                    Publier mon produit
+                </button>
+
+                <div id="message-publication"></div>
+
+            </form>
+
+        </section>
+
+
+        <!-- MES PRODUITS -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Mes produits</h2>
+                <p>Retrouvez et gérez vos publications.</p>
+            </div>
+
+            <div id="liste-produits">
+                <p>Chargement de vos produits...</p>
+            </div>
+
+        </section>
+
+
+        <!-- CONVERSATIONS -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <h2>Mes conversations</h2>
+                <p>Échangez avec vos acheteurs.</p>
+            </div>
+
+            <div id="liste-conversations">
+                <p>Votre messagerie sera disponible prochainement.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/tableau-commercant.js"></script>
+
+</body>
+</html>
