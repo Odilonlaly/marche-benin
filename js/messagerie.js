@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let utilisateur = null;
     let conversationActive = null;
-    let abonnementMessages = null;
+    let abonnementTempsReel = null;
     let conversations = [];
     let envoiEnCours = false;
 
@@ -62,8 +62,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     });
 
-
-    // DATE D'AFFICHAGE
+    // DATE
     function formaterDate(date) {
         return new Date(date).toLocaleString("fr-FR", {
             day: "2-digit",
@@ -73,8 +72,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-
-    // CHARGER LES INFORMATIONS DES UTILISATEURS
+    // CHARGER LES PROFILS
     async function chargerProfils(identifiants) {
 
         if (!identifiants.length) return {};
@@ -85,7 +83,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             .in("id", identifiants);
 
         if (error) {
-            console.warn("Informations des profils indisponibles :", error.message);
+            console.warn(error.message);
             return {};
         }
 
@@ -98,8 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return resultat;
     }
 
-
-    // CHARGER LES CONVERSATIONS
+    // CHARGER LES CONVERSATIONS ET LES NOTIFICATIONS
     async function chargerConversations() {
 
         listeConversations.innerHTML = "";
@@ -149,18 +146,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const idsConversations = resultats.map(c => c.id);
 
-        let derniersMessages = [];
+        let tousLesMessages = [];
 
         if (idsConversations.length) {
 
             const { data: messages, error: erreurMessages } = await client
                 .from("messages")
-                .select("conversation_id, content, created_at, sender_id")
+                .select("id, conversation_id, content, created_at, sender_id, is_read")
                 .in("conversation_id", idsConversations)
                 .order("created_at", { ascending: false });
 
-            if (!erreurMessages) {
-                derniersMessages = messages || [];
+            if (erreurMessages) {
+                console.error(erreurMessages);
+            } else {
+                tousLesMessages = messages || [];
             }
         }
 
@@ -176,9 +175,16 @@ document.addEventListener("DOMContentLoaded", async () => {
                 ? profils[autreParticipant.user_id]
                 : null;
 
-            const dernierMessage = derniersMessages.find(
+            const messagesConversation = tousLesMessages.filter(
                 m => m.conversation_id === conversation.id
             );
+
+            const dernierMessage = messagesConversation[0];
+
+            // COMPTER LES MESSAGES NON LUS
+            const messagesNonLus = messagesConversation.filter(
+                m => m.sender_id !== utilisateur.id && !m.is_read
+            ).length;
 
             return {
                 id: conversation.id,
@@ -187,8 +193,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                     : null,
                 nom: profil?.full_name || "Utilisateur",
                 avatar: profil?.avatar_url || null,
-                dernierMessage: dernierMessage?.content || "Nouvelle conversation",
-                date: dernierMessage?.created_at || conversation.created_at
+                dernierMessage: dernierMessage
+                    ? (dernierMessage.sender_id === utilisateur.id
+                        ? "Vous : " + dernierMessage.content
+                        : dernierMessage.content)
+                    : "Nouvelle conversation",
+                date: dernierMessage?.created_at || conversation.created_at,
+                nonLus: messagesNonLus
             };
         });
 
@@ -199,8 +210,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         afficherConversations();
     }
 
-
-    // AFFICHER LES CONVERSATIONS
+    // AFFICHER LES CONVERSATIONS ET BADGES
     function afficherConversations() {
 
         const recherche = rechercheConversation.value
@@ -231,16 +241,34 @@ document.addEventListener("DOMContentLoaded", async () => {
                 bouton.classList.add("conversation-active");
             }
 
+            const entete = document.createElement("div");
+            entete.className = "conversation-entete";
+
             const nom = document.createElement("strong");
             nom.textContent = conversation.nom;
 
+            entete.appendChild(nom);
+
+            // BADGE ORANGE DES MESSAGES NON LUS
+            if (conversation.nonLus > 0) {
+
+                const badge = document.createElement("span");
+                badge.className = "badge-non-lus";
+                badge.textContent = conversation.nonLus > 99
+                    ? "99+"
+                    : conversation.nonLus;
+
+                entete.appendChild(badge);
+            }
+
             const dernierMessage = document.createElement("p");
+            dernierMessage.className = "conversation-apercu";
             dernierMessage.textContent = conversation.dernierMessage;
 
             const date = document.createElement("small");
             date.textContent = formaterDate(conversation.date);
 
-            bouton.append(nom, dernierMessage, date);
+            bouton.append(entete, dernierMessage, date);
 
             bouton.addEventListener("click", () => {
                 ouvrirConversation(conversation);
@@ -250,14 +278,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-
     // OUVRIR UNE CONVERSATION
     async function ouvrirConversation(conversation) {
-
-        if (abonnementMessages) {
-            await client.removeChannel(abonnementMessages);
-            abonnementMessages = null;
-        }
 
         conversationActive = conversation.id;
 
@@ -271,35 +293,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         nomDestinataire.textContent = conversation.nom;
         statutDestinataire.textContent = "Conversation privée";
 
-        afficherConversations();
-
         await chargerMessages();
-
-        // ECOUTER LES NOUVEAUX MESSAGES
-        abonnementMessages = client
-            .channel("messages-" + conversationActive)
-            .on(
-                "postgres_changes",
-                {
-                    event: "INSERT",
-                    schema: "public",
-                    table: "messages",
-                    filter: "conversation_id=eq." + conversationActive
-                },
-                async payload => {
-
-                    afficherUnMessage(payload.new);
-
-                    if (payload.new.sender_id !== utilisateur.id) {
-                        await marquerCommeLu(payload.new.id);
-                    }
-
-                    await chargerConversations();
-                }
-            )
-            .subscribe();
+        await chargerConversations();
     }
-
 
     // CHARGER LES MESSAGES
     async function chargerMessages() {
@@ -331,19 +327,19 @@ document.addEventListener("DOMContentLoaded", async () => {
             .map(m => m.id);
 
         if (messagesNonLus.length) {
+
             const { error: erreurLecture } = await client
                 .from("messages")
                 .update({ is_read: true })
                 .in("id", messagesNonLus);
 
             if (erreurLecture) {
-                console.warn("Lecture des messages :", erreurLecture.message);
+                console.warn(erreurLecture.message);
             }
         }
 
         listeMessages.scrollTop = listeMessages.scrollHeight;
     }
-
 
     // AFFICHER UN MESSAGE
     function afficherUnMessage(message) {
@@ -351,6 +347,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (document.querySelector(
             '[data-message-id="' + message.id + '"]'
         )) {
+            actualiserStatutMessage(message);
             return;
         }
 
@@ -369,11 +366,37 @@ document.addEventListener("DOMContentLoaded", async () => {
         date.textContent = formaterDate(message.created_at);
 
         bulle.append(texte, date);
-        listeMessages.appendChild(bulle);
 
+        // STATUT POUR L'EXPEDITEUR
+        if (message.sender_id === utilisateur.id) {
+
+            const statut = document.createElement("small");
+            statut.className = "message-statut";
+
+            statut.textContent = message.is_read ? "✓✓ Lu" : "✓ Envoyé";
+
+            bulle.appendChild(statut);
+        }
+
+        listeMessages.appendChild(bulle);
         listeMessages.scrollTop = listeMessages.scrollHeight;
     }
 
+    // ACTUALISER LE STATUT ENVOYE / LU
+    function actualiserStatutMessage(message) {
+
+        const bulle = document.querySelector(
+            '[data-message-id="' + message.id + '"]'
+        );
+
+        if (!bulle || message.sender_id !== utilisateur.id) return;
+
+        const statut = bulle.querySelector(".message-statut");
+
+        if (statut) {
+            statut.textContent = message.is_read ? "✓✓ Lu" : "✓ Envoyé";
+        }
+    }
 
     // MARQUER UN MESSAGE COMME LU
     async function marquerCommeLu(messageId) {
@@ -385,10 +408,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             .eq("is_read", false);
 
         if (error) {
-            console.warn("Impossible de marquer le message comme lu.");
+            console.warn("Impossible de marquer le message comme lu :", error.message);
         }
     }
-
 
     // ENVOYER UN MESSAGE
     formMessage.addEventListener("submit", async event => {
@@ -425,7 +447,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             contenuMessage.value = "";
             afficherUnMessage(data);
             await chargerConversations();
-
         }
 
         envoiEnCours = false;
@@ -434,14 +455,59 @@ document.addEventListener("DOMContentLoaded", async () => {
         contenuMessage.focus();
     });
 
-
     // RECHERCHE
     rechercheConversation.addEventListener("input", afficherConversations);
 
+    // ECOUTER TOUS LES NOUVEAUX MESSAGES EN TEMPS REEL
+    function activerEcouteTempsReel() {
+
+        abonnementTempsReel = client
+            .channel("notifications-messagerie-" + utilisateur.id)
+            .on(
+                "postgres_changes",
+                {
+                    event: "INSERT",
+                    schema: "public",
+                    table: "messages"
+                },
+                async payload => {
+
+                    const message = payload.new;
+
+                    if (message.conversation_id === conversationActive) {
+
+                        afficherUnMessage(message);
+
+                        if (message.sender_id !== utilisateur.id) {
+                            await marquerCommeLu(message.id);
+                        }
+                    }
+
+                    await chargerConversations();
+                }
+            )
+            .on(
+                "postgres_changes",
+                {
+                    event: "UPDATE",
+                    schema: "public",
+                    table: "messages"
+                },
+                async payload => {
+
+                    actualiserStatutMessage(payload.new);
+                    await chargerConversations();
+                }
+            )
+            .subscribe();
+    }
 
     // OUVRIR UNE CONVERSATION DEPUIS UN LIEN
     const parametres = new URLSearchParams(window.location.search);
     const destinataireId = parametres.get("user");
+
+    // ACTIVER LES NOTIFICATIONS EN TEMPS REEL
+    activerEcouteTempsReel();
 
     if (destinataireId) {
 
@@ -454,6 +520,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.error(error);
             alert("Impossible de démarrer cette conversation : " + error.message);
         } else {
+
             await chargerConversations();
 
             const conversation = conversations.find(c => c.id === data);
@@ -466,7 +533,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
 
         await chargerConversations();
-
     }
 
 });
