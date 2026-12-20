@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Espace conducteur Marché Bénin.">
+
+    <title>Mon espace conducteur | Marché Bénin</title>
+
+    <link rel="stylesheet" href="../css/tableau-conducteur.css">
+
+</head>
+
+<body>
+
+    <!-- EN-TÊTE -->
+    <header class="dashboard-header">
+
+        <div class="logo">
+            MARCHÉ BÉNIN
+        </div>
+
+        <nav class="dashboard-nav">
+            <a href="mon-profil.html">Mon profil</a>
+        </nav>
+
+        <div class="utilisateur-connecte">
+
+            <img
+                id="photo-utilisateur"
+                src="../images/profil-defaut.png"
+                alt="Photo du conducteur"
+            >
+
+            <span id="nom-utilisateur">Conducteur</span>
+
+            <button id="deconnexion-btn">
+                Déconnexion
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <!-- BIENVENUE -->
+        <section class="bienvenue">
+
+            <h1>
+                Bienvenue, <span id="nom-conducteur">Conducteur</span> !
+            </h1>
+
+            <p>
+                Gérez vos disponibilités et vos activités de transport
+                sur Marché Bénin.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTIQUES -->
+        <section class="statistiques">
+
+            <div class="stat-card">
+                <h3>Mes disponibilités</h3>
+                <p id="nombre-disponibilites">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Mes trajets</h3>
+                <p id="nombre-trajets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Mes conversations</h3>
+                <p id="nombre-conversations">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- PUBLICATION D'UNE DISPONIBILITÉ -->
+        <section class="dashboard-section">
+
+            <h2>Publier une disponibilité de transport</h2>
+
+            <form id="form-disponibilite">
+
+                <div class="form-group">
+                    <label for="depart-depart">Ville de départ</label>
+                    <input
+                        type="text"
+                        id="depart-depart"
+                        placeholder="Exemple : Cotonou"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Ville de destination</label>
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="Exemple : Parakou"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="date-depart">Date de départ</label>
+                    <input
+                        type="date"
+                        id="date-depart"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="heure-depart">Heure de départ</label>
+                    <input
+                        type="time"
+                        id="heure-depart"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="type-vehicule">Type de véhicule</label>
+                    <select id="type-vehicule" required>
+                        <option value="">Choisir</option>
+                        <option value="Camionnette">Camionnette</option>
+                        <option value="Camion">Camion</option>
+                        <option value="Tricycle">Tricycle</option>
+                        <option value="Véhicule utilitaire">Véhicule utilitaire</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="capacite">Capacité de transport</label>
+                    <input
+                        type="text"
+                        id="capacite"
+                        placeholder="Exemple : 2 tonnes"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="prix-transport">Prix du transport (FCFA)</label>
+                    <input
+                        type="number"
+                        id="prix-transport"
+                        min="0"
+                        placeholder="Exemple : 25000"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone-transport">Téléphone de contact</label>
+                    <input
+                        type="tel"
+                        id="telephone-transport"
+                        placeholder="Numéro de téléphone"
+                        required
+                    >
+                </div>
+
+                <div class="form-group form-full">
+                    <label for="description-trajet">Informations complémentaires</label>
+                    <textarea
+                        id="description-trajet"
+                        placeholder="Décrivez votre trajet et vos conditions de transport..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" id="publier-disponibilite-btn">
+                    Publier ma disponibilité
+                </button>
+
+            </form>
+
+            <p id="message-disponibilite"></p>
+
+        </section>
+
+
+        <!-- DISPONIBILITÉS -->
+        <section class="dashboard-section">
+
+            <h2>Mes disponibilités publiées</h2>
+
+            <div id="liste-disponibilites">
+                <p>Chargement de vos disponibilités...</p>
+            </div>
+
+        </section>
+
+
+        <!-- TRAJETS -->
+        <section class="dashboard-section">
+
+            <h2>Mes trajets</h2>
+
+            <div id="liste-trajets">
+                <p>Aucun trajet pour le moment.</p>
+            </div>
+
+        </section>
+
+
+        <!-- CONVERSATIONS -->
+        <section class="dashboard-section">
+
+            <h2>Mes conversations</h2>
+
+            <div id="liste-conversations">
+                <p>Vos conversations apparaîtront ici.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/tableau-conducteur.js"></script>
+
+</body>
+</html>
