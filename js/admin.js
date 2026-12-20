@@ -1,6 +1,6 @@
 
 /* ==========================================
-   MARCHÉ BÉNIN  ADMINISTRATION
+   MARCHÉ BÉNIN - ADMINISTRATION
 ========================================== */
 
 // 1. VÉRIFIER L'ACCÈS ADMINISTRATEUR
