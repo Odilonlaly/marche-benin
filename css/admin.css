@@ -163,3 +163,67 @@ body {
         padding: 16px;
     }
 }
+/* DOCUMENTS ADMINISTRATEUR */
+
+.document-verification {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f4f8f4;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.document-verification h4 {
+    color: #176b3a;
+    margin-bottom: 12px;
+}
+
+.admin-document-image {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: 220px;
+    object-fit: contain;
+    object-position: center;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.document-verification a {
+    display: inline-block;
+    color: #176b3a;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* BOUTONS ADMINISTRATION */
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-actions button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.admin-btn-valider {
+    background: #176b3a;
+}
+
+.admin-btn-refuser {
+    background: #d93636;
+}
+
+.admin-actions button:hover {
+    opacity: 0.85;
+}
