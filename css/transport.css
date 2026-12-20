@@ -1,0 +1,379 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f4;
+    color: #26332a;
+}
+
+/* EN-TÊTE */
+
+.transport-header {
+    background: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    color: #176b3a;
+}
+
+.logo span {
+    color: #176b3a;
+}
+
+.logo strong {
+    color: #f07818;
+}
+
+.transport-nav {
+    display: flex;
+    gap: 28px;
+}
+
+.transport-nav a {
+    text-decoration: none;
+    color: #26332a;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.transport-nav a:hover,
+.transport-nav a.active {
+    color: #f07818;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: #176b3a;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 5px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* BANNIÈRE */
+
+.transport-hero {
+    min-height: 350px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(12,65,35,0.94), rgba(12,65,35,0.55)),
+        url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=85")
+        center/cover no-repeat;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-label,
+.petit-titre {
+    color: #ff9b36;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    line-height: 1.25;
+    margin: 18px 0;
+}
+
+.hero-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+/* RECHERCHE */
+
+.recherche-transport {
+    width: 88%;
+    max-width: 1150px;
+    margin: -35px auto 60px;
+    position: relative;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.09);
+}
+
+.recherche-transport h2 {
+    color: #176b3a;
+    margin-bottom: 22px;
+}
+
+.recherche-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.champ label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.champ input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.champ input:focus {
+    border-color: #176b3a;
+}
+
+.recherche-form button {
+    padding: 14px 22px;
+    border: none;
+    background: #f07818;
+    color: white;
+    font-weight: bold;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.recherche-form button:hover {
+    background: #d9650d;
+}
+
+/* LISTE DES TRAJETS */
+
+.transport-main {
+    width: 88%;
+    max-width: 1150px;
+    margin: 0 auto 70px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin-top: 8px;
+    color: #176b3a;
+    font-size: 28px;
+}
+
+#nombre-trajets {
+    background: #e5f3e9;
+    color: #176b3a;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.liste-transports {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.chargement {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #777;
+}
+
+/* CARTES DES TRAJETS */
+
+.transport-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    border: 1px solid #edf0ed;
+    transition: 0.3s;
+}
+
+.transport-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+}
+
+.transport-card h3 {
+    color: #176b3a;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.transport-card p {
+    font-size: 14px;
+    margin: 11px 0;
+    color: #59635b;
+}
+
+.transport-prix {
+    color: #f07818 !important;
+    font-size: 20px !important;
+    font-weight: bold;
+}
+
+.transport-contact {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px;
+    margin-top: 18px;
+    background: #176b3a;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.transport-contact:hover {
+    background: #10542d;
+}
+
+#message-transport {
+    text-align: center;
+    margin-top: 20px;
+    color: #777;
+}
+
+/* PIED DE PAGE */
+
+.transport-footer {
+    background: #124d2c;
+    color: white;
+    padding: 40px 7%;
+    text-align: center;
+}
+
+.transport-footer .logo {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.transport-footer .logo span {
+    color: white;
+}
+
+.transport-footer p {
+    margin: 12px auto 20px;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.transport-footer small {
+    color: #d6e6da;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .recherche-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .liste-transports {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .transport-header {
+        padding: 15px 5%;
+    }
+
+    .transport-nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+        z-index: 100;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .transport-nav.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .transport-hero {
+        min-height: 300px;
+        padding: 55px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .recherche-transport {
+        width: 92%;
+        padding: 22px;
+        margin-top: -25px;
+    }
+
+    .recherche-form {
+        grid-template-columns: 1fr;
+    }
+
+    .transport-main {
+        width: 92%;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .liste-transports {
+        grid-template-columns: 1fr;
+    }
+}
