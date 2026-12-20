@@ -58,7 +58,6 @@ async function deconnexionAdmin() {
 function ajouterInformation(carte, titre, valeur) {
 
     const ligne = document.createElement("p");
-
     const etiquette = document.createElement("strong");
 
     etiquette.textContent = titre + " : ";
@@ -77,7 +76,77 @@ function ajouterInformation(carte, titre, valeur) {
 }
 
 
-// 4. CHARGER LES DEMANDES DE VÉRIFICATION
+// 4. AFFICHER LES DOCUMENTS JUSTIFICATIFS
+
+async function afficherDocument(carte, titre, chemin) {
+
+    const section = document.createElement("div");
+    section.className = "document-verification";
+
+    const titreDocument = document.createElement("h4");
+    titreDocument.textContent = titre;
+
+    section.appendChild(titreDocument);
+
+    if (!chemin) {
+        const absence = document.createElement("p");
+        absence.textContent = "Aucun document fourni.";
+        section.appendChild(absence);
+        carte.appendChild(section);
+        return;
+    }
+
+    const chargement = document.createElement("p");
+    chargement.textContent = "Chargement du document...";
+
+    section.appendChild(chargement);
+    carte.appendChild(section);
+
+    // Récupérer une URL temporaire sécurisée
+    const { data, error } = await supabaseClient
+        .storage
+        .from("verification-documents")
+        .createSignedUrl(chemin, 3600);
+
+    chargement.remove();
+
+    if (error || !data?.signedUrl) {
+
+        console.error("Erreur de récupération du document :", error);
+
+        const erreur = document.createElement("p");
+        erreur.textContent =
+            "Impossible d'afficher ce document. Vérifiez les autorisations Storage.";
+
+        section.appendChild(erreur);
+        return;
+    }
+
+    const lien = document.createElement("a");
+
+    lien.href = data.signedUrl;
+    lien.target = "_blank";
+    lien.rel = "noopener noreferrer";
+    lien.textContent = "Ouvrir le document en grand";
+
+    const image = document.createElement("img");
+
+    image.src = data.signedUrl;
+    image.alt = titre;
+    image.className = "admin-document-image";
+    image.loading = "lazy";
+
+    image.onerror = () => {
+        image.remove();
+        lien.textContent = "Ouvrir le document";
+    };
+
+    section.appendChild(image);
+    section.appendChild(lien);
+}
+
+
+// 5. CHARGER LES DEMANDES DE VÉRIFICATION
 
 async function chargerDemandes() {
 
@@ -126,41 +195,36 @@ async function chargerDemandes() {
     document.getElementById("demandes-attente").textContent =
         demandesEnAttente;
 
-    // Vérifier si aucune demande n'existe
+    zone.replaceChildren();
 
     if (demandes.length === 0) {
 
-        zone.textContent = "Aucune demande de vérification pour le moment.";
+        zone.textContent =
+            "Aucune demande de vérification pour le moment.";
 
         return;
     }
 
-    // Afficher les demandes
+    // Afficher toutes les demandes, même celles déjà validées
 
-    zone.replaceChildren();
-
-    demandes.forEach(demande => {
+    for (const demande of demandes) {
 
         const carte = document.createElement("article");
-
         carte.className = "demande-card";
 
-        // Statut de la demande
+        // Statut
 
         let statut = "Inconnu";
 
         if (demande.status === "pending") {
             statut = "En attente";
         } else if (demande.status === "verified") {
-            statut = "Acceptée";
+            statut = "Validée";
         } else if (demande.status === "rejected") {
             statut = "Rejetée";
         }
 
-        // Titre
-
         const titre = document.createElement("h3");
-
         titre.textContent = statut + " - " + demande.domain;
 
         carte.appendChild(titre);
@@ -168,22 +232,54 @@ async function chargerDemandes() {
         // Informations générales
 
         ajouterInformation(carte, "Identifiant utilisateur", demande.user_id);
-
         ajouterInformation(carte, "Département", demande.departement);
-
         ajouterInformation(carte, "Commune", demande.commune);
-
         ajouterInformation(carte, "Arrondissement", demande.arrondissement);
 
-        ajouterInformation(carte, "Type de véhicule", demande.vehicle_type);
+        // Informations conducteur
 
-        ajouterInformation(carte, "Immatriculation", demande.vehicle_registration);
+        if (demande.domain === "conducteur") {
 
-        ajouterInformation(carte, "Numéro du permis", demande.permit_number);
+            ajouterInformation(carte, "Type de véhicule", demande.vehicle_type);
 
-        ajouterInformation(carte, "Catégorie du permis", demande.permit_category);
+            ajouterInformation(
+                carte,
+                "Immatriculation",
+                demande.vehicle_registration
+            );
 
-        ajouterInformation(carte, "Commentaire administrateur", demande.admin_comment);
+            ajouterInformation(
+                carte,
+                "Numéro du permis",
+                demande.permit_number
+            );
+
+            ajouterInformation(
+                carte,
+                "Catégorie du permis",
+                demande.permit_category
+            );
+
+            // Documents du conducteur
+
+            await afficherDocument(
+                carte,
+                "Carte CIP",
+                demande.cip_document_path
+            );
+
+            await afficherDocument(
+                carte,
+                "Permis de conduire",
+                demande.permit_document_path
+            );
+        }
+
+        ajouterInformation(
+            carte,
+            "Commentaire administrateur",
+            demande.admin_comment
+        );
 
         ajouterInformation(
             carte,
@@ -194,14 +290,13 @@ async function chargerDemandes() {
         );
 
         zone.appendChild(carte);
-
-    });
+    }
 
     console.log("Demandes chargées :", demandes.length);
 }
 
 
-// 5. INITIALISATION DE L'ESPACE ADMINISTRATEUR
+// 6. INITIALISATION DE L'ESPACE ADMINISTRATEUR
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -211,21 +306,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    // Bouton de déconnexion
-
     const boutonDeconnexion =
         document.getElementById("deconnexion-btn");
 
     if (boutonDeconnexion) {
-
         boutonDeconnexion.addEventListener(
             "click",
             deconnexionAdmin
         );
-
     }
-
-    // Charger les demandes
 
     await chargerDemandes();
 
