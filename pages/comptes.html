@@ -32,6 +32,15 @@
             overflow-wrap: anywhere;
         }
         h1, .compte-card h2 { color: #176b3a; }
+        .btn-email {
+    display: inline-block;
+    background: #176b3a;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -101,6 +110,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             const ligne = document.createElement("p");
             ligne.textContent = `${label} : ${valeur || "Non renseigné"}`;
             carte.appendChild(ligne);
+        }
+        if (compte.email) {
+    const bouton = document.createElement("a");
+    bouton.textContent = "Envoyer un e-mail";
+    bouton.className = "btn-email";
+    bouton.href = `mailto:${encodeURIComponent(compte.email)}`;
+    carte.appendChild(bouton);
         }
 
         zone.appendChild(carte);
